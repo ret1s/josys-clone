@@ -13,6 +13,7 @@ class User < ActiveRecord::Base
   validates :endDate
   validates :workLocation
   validates :additionalInfo
+  validates :role, presence: true
 
   # Associations
 
