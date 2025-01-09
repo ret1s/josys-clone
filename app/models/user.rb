@@ -2,11 +2,17 @@
 
 class User < ActiveRecord::Base
   # Validations
-  validates :name, presence: true
+  validates :name, presence: true, uniqueness: true
   validates :email, presence: true, uniqueness: true
   validates :department
   validates :title
   validates :userCategory
+  validates :status, presence: true
+  validates :devices, presence: true
+  validates :startDate
+  validates :endDate
+  validates :workLocation
+  validates :additionalInfo
 
   # Associations
 
