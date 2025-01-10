@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-class User < ActiveRecord::Base
-  # Validations
+class User < ApplicationRecord
+  has_secure_password
   validates :name, presence: true, uniqueness: true
   validates :email, presence: true, uniqueness: true
   validates :department
@@ -14,9 +14,11 @@ class User < ActiveRecord::Base
   validates :workLocation
   validates :additionalInfo
   validates :role, presence: true
+  validates :password, presence: true, length: { minimum: 6 }
 
   # Associations
-
+  has_many :devices
+  has_and_belongs_to_many :owned_integrations, class_name: "Integration", join_table: "integration_owners"
   # Callbacks
   before_save :downcase_email
 
