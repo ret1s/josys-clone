@@ -8,7 +8,7 @@ class ApplicationController < ActionController::Base
     example_index_path
   end
 
-  def after_sing_out_path_for(resource_or_scope)
+  def after_sign_out_path_for(resource_or_scope)
     root_path
   end
 end
