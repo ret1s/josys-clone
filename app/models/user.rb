@@ -5,23 +5,7 @@ class User < ApplicationRecord
   # :confirmable, :lockable, :timeoutable, :trackable and :OmniAuth
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
-  # has_secure_password
-  # validates :name, presence: true, uniqueness: true
+  has_many :integrations, foreign_key: :provisioner_id
   validates :email, presence: true, uniqueness: true
-  # validates :status, presence: true
-  # validates :devices, presence: true
-  # validates :role, presence: true
   validates :password, presence: true, length: { minimum: 6 }
-
-  # Associations
-  has_many :devices
-  has_and_belongs_to_many :owned_integrations, class_name: "Integration", join_table: "integration_owners"
-  # Callbacks
-  before_save :downcase_email
-
-  private
-
-  def downcase_email
-    self.email = email.downcase
-  end
 end

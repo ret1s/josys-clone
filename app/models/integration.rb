@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
 class Integration < ApplicationRecord
-  belongs_to :app_catalog
+  belongs_to :app, class_name: "AppCatalog"
+  belongs_to :provisioner, class_name: "User"
+  has_many :integration_users, foreign_key: :integration_id, dependent: :destroy
   validates :label, presence: true
-  validates :appCatalogId, presence: true
-
-  has_many :users
-  has_and_belongs_to_many :owners, class_name: "User", join_table: "integration_owners"
+  validates :app_id, presence: true
+  validates :provisioner_id, presence: true
 end
