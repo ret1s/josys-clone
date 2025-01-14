@@ -2,6 +2,7 @@
 
 require "net/http"
 require "json"
+require "logger"
 
 class DatadogService
   API_URL = "https://api.datadoghq.com/api/v2/users"
@@ -19,5 +20,13 @@ class DatadogService
     else
       raise "Error: #{res.code} - #{res.body}"
     end
+  end
+
+  def self.get_active_users
+    all_users = get_all_users
+    logger = Logger.new(STDOUT)
+    logger.level = Logger::INFO
+    user = all_users["data"].find { |user| user["attributes"]["disabled"] == false }
+    user
   end
 end

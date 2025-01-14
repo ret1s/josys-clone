@@ -8,6 +8,7 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
   get "example/index"
   get "datadog/users", to: "datadog#index"
+  get "datadog/active_users", to: "datadog#active_users"
   root to: "home#index"
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
