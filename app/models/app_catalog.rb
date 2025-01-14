@@ -2,5 +2,5 @@
 
 class AppCatalog < ApplicationRecord
   validates :name, presence: true, uniqueness: true
-  validates :integrationType, presence: true
+  validates :integration_type, presence: true
 end

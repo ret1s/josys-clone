@@ -70,6 +70,6 @@ end
 gem "dogapi"
 
 # Bitbucket API
-gem "bitbucket_rest_api"
+# gem "bitbucket_rest_api"
 
 gem "dotenv-rails", groups: [:development, :test]

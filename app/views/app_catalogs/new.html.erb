@@ -1,0 +1,26 @@
+<%= form_with(model: @app_catalog, local: true) do |form| %>
+  <% if @app_catalog.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@app_catalog.errors.count, "error") %> prohibited this app catalog from being saved:</h2>
+      <ul>
+        <% @app_catalog.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :name %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div class="field">
+    <%= form.label :integration_type %>
+    <%= form.text_field :integration_type %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit %>
+  </div>
+<% end %>
