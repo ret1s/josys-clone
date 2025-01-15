@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_01_14_092352) do
+ActiveRecord::Schema[8.0].define(version: 2025_01_15_014838) do
   create_table "app_catalogs", force: :cascade do |t|
     t.string "name", null: false
     t.string "integration_type", null: false
@@ -22,6 +22,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_01_14_092352) do
     t.string "integration_info", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "integration_id"
+    t.index ["integration_id"], name: "index_integration_users_on_integration_id"
   end
 
   create_table "integrations", force: :cascade do |t|
@@ -29,10 +31,11 @@ ActiveRecord::Schema[8.0].define(version: 2025_01_14_092352) do
     t.integer "app_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.integer "provisioner_id"
     t.datetime "last_refresh_at"
     t.json "credentials"
+    t.integer "provisioner_id", null: false
     t.index ["app_id"], name: "index_integrations_on_app_id"
+    t.index ["provisioner_id"], name: "index_integrations_on_provisioner_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -47,5 +50,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_01_14_092352) do
     t.index ["email"], name: "index_users_on_email", unique: true
   end
 
+  add_foreign_key "integration_users", "integrations"
   add_foreign_key "integrations", "app_catalogs", column: "app_id"
+  add_foreign_key "integrations", "users", column: "provisioner_id"
 end
