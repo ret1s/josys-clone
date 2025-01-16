@@ -1,6 +1,75 @@
-<!-- app/views/example/index.html.erb -->
-<%= turbo_frame_tag "example_frame" do %>
-  <h1>Welcome to the Example Turbo Frame</h1>
-  <p>This content is inside a Turbo Frame.</p>
-  <%= button_to "Log out", destroy_user_session_path, method: :delete, data: { turbo: "true" } %>
-<% end %>
+<!-- app/views/home/index.html.erb -->
+<h1>App Integrator Module</h1>
+<div class="app-catalog-header">
+  <h2>App Catalogs</h2>
+  <button id="create-app-catalog">Create New App Catalog</button>
+</div>
+<table>
+  <thead>
+  <tr>
+    <th>Name</th>
+    <th>Integration Type</th>
+  </tr>
+  </thead>
+  <tbody>
+  <% @app_catalogs.each do |app_catalog| %>
+    <tr>
+      <td><%= app_catalog.name %></td>
+      <td><%= app_catalog.integration_type %></td>
+    </tr>
+  <% end %>
+  </tbody>
+</table>
+<%= link_to "Logout", destroy_user_session_path, method: :delete, class: "button" %>
+
+<div id="app-catalog-modal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Create New App Catalog</h2>
+    <form id="app-catalog-form">
+      <div class="field">
+        <label for="app-catalog-name">Name</label>
+        <input type="text" id="app-catalog-name" name="name" required>
+      </div>
+      <div class="field">
+        <label for="integration-type">Integration Type</label>
+        <input type="text" id="integration-type" name="integration_type" required>
+      </div>
+      <div class="actions">
+        <button type="submit">OK</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+    document.getElementById('create-app-catalog').addEventListener('click', function() {
+        document.getElementById('app-catalog-modal').style.display = 'block';
+    });
+
+    document.querySelector('.close').addEventListener('click', function() {
+        document.getElementById('app-catalog-modal').style.display = 'none';
+    });
+
+    document.getElementById('app-catalog-form').addEventListener('submit', function(event) {
+        event.preventDefault();
+        const name = document.getElementById('app-catalog-name').value;
+        const integrationType = document.getElementById('integration-type').value;
+
+        fetch('/api/app_catalogs', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-Token': '<%= form_authenticity_token %>'
+            },
+            body: JSON.stringify({ app_catalog: { name: name, integration_type: integrationType } })
+        })
+            .then(response => {
+                if (response.status === 201) {
+                    location.reload();
+                } else {
+                    alert('Failed to create app!');
+                }
+            });
+    });
+</script>
