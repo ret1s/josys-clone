@@ -10,6 +10,7 @@ Rails.application.routes.draw do
   get "datadog/users", to: "datadog#index"
   get "datadog/active_users", to: "datadog#active_users"
   put "datadog/users/:id", to: "datadog#disable_users"
+  get "bitbucket/users", to: "bitbucket#index"
   root to: "home#index"
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)

@@ -5,7 +5,7 @@ class User < ApplicationRecord
   # :confirmable, :lockable, :timeoutable, :trackable and :OmniAuth
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
-  has_many :integrations, foreign_key: :provisioner_id, destroy: :destroy
+  has_many :integrations, foreign_key: :provisioner_id
   validates :email, presence: true, uniqueness: true
   validates :password, presence: true, length: { minimum: 6 }
 end
