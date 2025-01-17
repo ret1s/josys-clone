@@ -7,4 +7,12 @@ class Integration < ApplicationRecord
   validates :label, presence: true
   validates :app_id, presence: true
   validates :provisioner_id, presence: true
+
+  after_destroy :reset_table_sequence
+
+  private
+
+  def reset_table_sequence
+    reset_sequence(self.class.table_name)
+  end
 end

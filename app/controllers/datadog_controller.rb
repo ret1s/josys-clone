@@ -1,5 +1,5 @@
 class DatadogController < ApplicationController
-  skip_before_action :verify_authenticity_token, only: [ :disable_users, :get_all_users ]
+  skip_before_action :verify_authenticity_token, only: [ :disable_user, :get_all_users ]
 
   def get_all_users
     users = DatadogService.get_all_users(params[:api_key], params[:app_key])
@@ -8,8 +8,8 @@ class DatadogController < ApplicationController
     render json: { error: e.message }, status: :internal_server_error
   end
 
-  def disable_users
-    DatadogService.disable_users(params[:id], params[:api_key], params[:app_key])
+  def disable_user
+    DatadogService.disable_user(params[:id], params[:api_key], params[:app_key])
     head :no_content
   rescue StandardError => e
     render json: { error: e.message }, status: :internal_server_error

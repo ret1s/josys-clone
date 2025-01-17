@@ -31,7 +31,7 @@ class DatadogService
     user
   end
 
-  def self.disable_users(user_id, api_key, app_key)
+  def self.disable_user(user_id, api_key, app_key)
     uri = URI(API_URL + "/#{user_id}")
     req = Net::HTTP::Delete.new(uri)
     req["DD-API-KEY"] = api_key

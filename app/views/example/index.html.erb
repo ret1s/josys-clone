@@ -9,6 +9,8 @@
   <tr>
     <th>Name</th>
     <th>Integration Type</th>
+    <th>Delete</th>
+    <th>Integrate</th>
   </tr>
   </thead>
   <tbody>
@@ -16,6 +18,12 @@
     <tr>
       <td><%= app_catalog.name %></td>
       <td><%= app_catalog.integration_type %></td>
+      <td>
+        <button class="delete-app" data-id="<%= app_catalog.id %>">Delete</button>
+      </td>
+      <td>
+        <a href="/app_catalogs/<%= app_catalog.id %>/integrate">Integrate</a>
+      </td>
     </tr>
   <% end %>
   </tbody>
@@ -71,5 +79,26 @@
                     alert('Failed to create app!');
                 }
             });
+    });
+
+    document.querySelectorAll('.delete-app').forEach(button => {
+        button.addEventListener('click', function() {
+            const appCatalogId = this.getAttribute('data-id');
+
+            fetch(`/app_catalogs/${appCatalogId}`, {
+                method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-Token': '<%= form_authenticity_token %>'
+                }
+            })
+                .then(response => {
+                    if (response.status === 204) {
+                        location.reload();
+                    } else {
+                        alert('Failed to delete app!');
+                    }
+                });
+        });
     });
 </script>

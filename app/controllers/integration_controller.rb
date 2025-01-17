@@ -1,2 +1,40 @@
 class IntegrationController < ApplicationController
+  def index
+    @integrations = Integration.all
+    render json: @integrations
+  end
+
+  def show
+    @integration = Integration.find(params[:id])
+    render json: @integration
+  end
+
+  def new
+    @integration = Integration.new
+    render json: @integration
+  end
+
+  def create
+    @integration = Integration.new(integration_params)
+    if @integration.save
+      render json: @integration, status: :created, location: @integration
+    else
+      render json: @integration.errors, status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    @integration.destroy
+    head :no_content
+  end
+
+  private
+
+  def set_integration
+    @integration = Integration.find(params[:id])
+  end
+
+  def integration_params
+    params.require(:integration).permit(:label, :app_id, :provisioner_id)
+  end
 end

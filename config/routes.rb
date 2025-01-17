@@ -1,16 +1,17 @@
 Rails.application.routes.draw do
   devise_for :users
   resources :app_catalogs
+  resources :integration, only: [ :new, :create, :destroy ]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
-  get "example/index"
 
   scope "api" do
     # Integration endpoints
     post "datadog/users", to: "datadog#get_all_users"
+    post "datadog/disable", to: "datadog#disable_user"
     post "bitbucket/users", to: "bitbucket#get_all_users"
     # App Catalog endpoints
     post "app_catalogs", to: "app_catalogs#create"

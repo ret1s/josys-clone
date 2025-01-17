@@ -10,6 +10,7 @@ class AppCatalogsController < ApplicationController
   end
 
   def show
+    @app_catalog = AppCatalog.find(params[:id])
     render json: @app_catalog
   end
 
