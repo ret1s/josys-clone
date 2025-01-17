@@ -7,9 +7,14 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
   get "example/index"
-  get "datadog/users", to: "datadog#index"
-  get "bitbucket/users", to: "bitbucket#index"
-  post "api/app_catalogs", to: "app_catalogs#create"
+
+  scope "api" do
+    # Integration endpoints
+    post "datadog/users", to: "datadog#get_all_users"
+    post "bitbucket/users", to: "bitbucket#get_all_users"
+    # App Catalog endpoints
+    post "app_catalogs", to: "app_catalogs#create"
+  end
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest

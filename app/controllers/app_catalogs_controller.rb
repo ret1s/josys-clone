@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 class AppCatalogsController < ApplicationController
-  before_action :set_app_catalog, only: [:show, :edit, :update, :destroy]
-  skip_before_action :verify_authenticity_token, only: [:create]
+  before_action :set_app_catalog, only: [ :show, :edit, :update, :destroy ]
+  skip_before_action :verify_authenticity_token, only: [ :create ]
 
   def index
     @app_catalogs = AppCatalog.all
