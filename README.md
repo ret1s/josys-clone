@@ -1,28 +1,10 @@
-<<<<<<< HEAD
-# README
+<h1 style="text-align: center;">App Integrator Module</h1>
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
-
-Things you may want to cover:
-
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
-=======
-# josys-clone
->>>>>>> b359947ea5a060cfb52c846d85a6431691d6733c
+## About
+App Integrator Module designed to allow a company's IT admin to manage multiple SaaS applications, such as Datadog, Sentry, Google Workspace, Dropbox, and others. Built in Ruby on Rails, the application will enable the IT admin to authenticate securely, integrate with external applications by providing necessary credentials like API keys and domain names, and sync accounts data on a daily basis. The system will offer an intuitive user interface to display the synced data, ensuring streamlined management of these various services.
+## Built Using
+- [SQLite](https://sqlite.org/) - Database 
+- [Ruby on Rails](https://rubyonrails.org/) - Server Framework
+- [Hotwire](https://hotwired.dev/) - Web Framework
+## Authors
+- [@ret1s](https://github.com/ret1s)
