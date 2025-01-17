@@ -65,11 +65,3 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
-
-# Datadog API
-gem "dogapi"
-
-# Bitbucket API
-# gem "bitbucket_rest_api"
-
-gem "dotenv-rails", groups: [:development, :test]
