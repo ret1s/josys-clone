@@ -10,6 +10,6 @@ class AppCatalog < ApplicationRecord
   private
 
   def reset_table_sequence
-    reset_sequence(self.class.table_name)
+    reset_sequence(self.class)
   end
 end
