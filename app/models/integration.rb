@@ -7,6 +7,8 @@ class Integration < ApplicationRecord
   validates :label, presence: true
   validates :app_id, presence: true
   validates :provisioner_id, presence: true
+  validates :credentials, presence: true
+  validates :last_refresh_at, presence: true
 
   after_destroy :reset_table_sequence
 

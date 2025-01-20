@@ -22,15 +22,6 @@ class DatadogService
     end
   end
 
-  def self.get_active_users(api_key, app_key)
-    all_users = get_all_users(api_key, app_key)
-    logger = Logger.new(STDOUT)
-    logger.level = Logger::INFO
-    user = all_users["data"].find { |user| user["attributes"]["title"] != "" }
-    logger.info("Nums of user: " + all_users["data"].size.to_s)
-    user
-  end
-
   def self.disable_user(user_id, api_key, app_key)
     uri = URI(API_URL + "/#{user_id}")
     req = Net::HTTP::Delete.new(uri)

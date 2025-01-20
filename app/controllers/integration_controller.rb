@@ -1,4 +1,5 @@
 class IntegrationController < ApplicationController
+  skip_before_action :verify_authenticity_token, only: [ :destroy ]
   def index
     @integrations = Integration.all
     render json: @integrations
@@ -35,6 +36,6 @@ class IntegrationController < ApplicationController
   end
 
   def integration_params
-    params.require(:integration).permit(:label, :app_id, :provisioner_id)
+    params.require(:integration).permit(:label, :app_id, :provisioner_id, :api_key, :app_key)
   end
 end

@@ -22,7 +22,7 @@
         <button class="delete-app" data-id="<%= app_catalog.id %>">Delete</button>
       </td>
       <td>
-        <a href="/app_catalogs/<%= app_catalog.id %>/integrate">Integrate</a>
+        <button class="add-integration" data-id="<%= app_catalog.id %>" data-user-id="<%= current_user.id %>">Integrate</button>
       </td>
     </tr>
   <% end %>
@@ -50,14 +50,40 @@
   </div>
 </div>
 
+<div id="app-integration-modal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Create New App Catalog</h2>
+    <form id="app-integration-form">
+      <div class="field">
+        <label for="api-key">Name</label>
+        <input type="text" id="api-key" name="api-key" required>
+      </div>
+      <div class="field">
+        <label for="app-key">Integration Type</label>
+        <input type="text" id="app-key" name="app-key" required>
+      </div>
+      <div class="actions">
+        <button type="submit">OK</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script>
     document.getElementById('create-app-catalog').addEventListener('click', function() {
         document.getElementById('app-catalog-modal').style.display = 'block';
     });
 
-    document.querySelector('.close').addEventListener('click', function() {
-        document.getElementById('app-catalog-modal').style.display = 'none';
+    document.querySelectorAll('.close').forEach(closeButton => {
+        closeButton.addEventListener('click', function() {
+            this.closest('.modal').style.display = 'none';
+        });
     });
+
+    // document.querySelector('.close').addEventListener('click', function() {
+    //     document.getElementById('app-catalog-modal').style.display = 'none';
+    // });
 
     document.getElementById('app-catalog-form').addEventListener('submit', function(event) {
         event.preventDefault();
@@ -100,5 +126,45 @@
                     }
                 });
         });
+    });
+
+    document.querySelectorAll('.add-integration').forEach(button => {
+        button.addEventListener('click', function() {
+            const appCatalogId = this.getAttribute('data-id');
+            const userId = this.getAttribute('data-user-id');
+            document.getElementById('app-integration-modal').style.display = 'block';
+            document.getElementById('app-integration-form').dataset.appCatalogId = appCatalogId;
+            document.getElementById('app-integration-form').dataset.userId = userId;
+        });
+    });
+
+    document.querySelectorAll('.close').forEach(closeButton => {
+        closeButton.addEventListener('click', function() {
+            this.closest('.modal').style.display = 'none';
+        });
+    });
+
+    document.getElementById('app-integration-form').addEventListener('submit', function(event) {
+        event.preventDefault();
+        const api_key = document.getElementById('api-key').value;
+        const app_key = document.getElementById('app-key').value;
+        const appCatalogId = this.dataset.appCatalogId;
+        const userId = this.dataset.userId;
+
+        fetch('/api/datadog/users', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-Token': '<%= form_authenticity_token %>'
+            },
+            body: JSON.stringify({ api_key: api_key, app_key: app_key })
+        })
+            .then(response => {
+                if (response.ok) {
+                    alert('true');
+                } else {
+                    alert('false');
+                }
+            });
     });
 </script>
