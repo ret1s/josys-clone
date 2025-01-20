@@ -1,5 +1,6 @@
 class DatadogController < ApplicationController
   include EncryptionHelper
+  before_action :authenticate_user!, only: [ :disable_user, :get_all_users, :get_user_test ]
   skip_before_action :verify_authenticity_token, only: [ :disable_user, :get_all_users, :get_user_test ]
 
   def get_all_users
@@ -13,7 +14,7 @@ class DatadogController < ApplicationController
       encrypted_api_key = encrypt(params[:api_key])
       encrypted_app_key = encrypt(params[:app_key])
       Integration.create!(app_id: AppCatalog.find_by(name: "Datadog").id,
-                          provisioner_id: 2, # TODO: current_user.id not work here
+                          provisioner_id: current_user.id, # TODO: set a fixed value here if wanna test in postman easily
                           label: integration_label,
                           last_refresh_at: Time.now,
                           credentials: {
@@ -55,6 +56,11 @@ class DatadogController < ApplicationController
     render json: res
   rescue StandardError => e
     render json: { error: e.message }, status: :internal_server_error
+  end
+
+  def get_current_user
+    logger.info "Current user id: #{current_user.id}"
+    render json: { current_user: current_user }
   end
 
   def disable_user

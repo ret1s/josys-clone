@@ -3,6 +3,7 @@
 <div class="app-catalog-header">
   <h2>App Catalogs</h2>
   <button id="create-app-catalog">Add New App</button>
+  <button id="get-current-user">Get Current User</button>
 </div>
 <table>
   <thead>
@@ -165,6 +166,23 @@
                 } else {
                     alert('false');
                 }
+            });
+    });
+
+    document.getElementById('get-current-user').addEventListener('click', function() {
+        fetch('/current_user', {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-Token': '<%= form_authenticity_token %>'
+            }
+        })
+            .then(response => response.json())
+            .then(data => {
+                alert(`Current User: ${data.current_user.email}`);
+            })
+            .catch(error => {
+                console.error('Error:', error);
             });
     });
 </script>

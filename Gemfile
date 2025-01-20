@@ -67,3 +67,4 @@ group :test do
 end
 
 gem 'rdoc', '~> 6.11.0'
+gem "devise-jwt"

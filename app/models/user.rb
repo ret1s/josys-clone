@@ -5,7 +5,8 @@ class User < ApplicationRecord
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :OmniAuth
   devise :database_authenticatable, :registerable,
-         :recoverable, :rememberable, :validatable
+         :recoverable, :rememberable, :validatable,
+         :jwt_authenticatable, jwt_revocation_strategy: Devise::JWT::RevocationStrategies::Null
   has_many :integrations, foreign_key: :provisioner_id, dependent: :destroy
   validates :email, presence: true, uniqueness: true
   validates :password, presence: true, length: { minimum: 6 }

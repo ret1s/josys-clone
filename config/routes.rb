@@ -8,6 +8,8 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
   get "example/index"
 
+  get "current_user", to: "datadog#get_current_user"
+
   scope "api" do
     # App Integration endpoints
     post "datadog/users", to: "datadog#get_all_users"
