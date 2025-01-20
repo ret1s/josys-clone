@@ -1,33 +1,40 @@
 class DatadogController < ApplicationController
-  # before_action :authenticate_user!
+  include EncryptionHelper
   skip_before_action :verify_authenticity_token, only: [ :disable_user, :get_all_users, :get_user_test ]
 
   def get_all_users
+    workspace_id = DatadogService.get_workspace_id(params[:api_key], params[:app_key])
     response = DatadogService.get_all_users(params[:api_key], params[:app_key])
+    integration_label = params[:label].blank? ? "-": params[:label]
     users = response["data"]
+    Rails.logger.info "Number of users: #{users.size}"
     roles = response["included"].select { |item| item["type"] == "roles" }.map { |role| [ role["id"], role["attributes"]["name"] ] }.to_h
-    new_integration_users = []
     if response
-      Integration.create!(label: "",
-                          app_id: AppCatalog.find_by(name: "Datadog").id,
+      encrypted_api_key = encrypt(params[:api_key])
+      encrypted_app_key = encrypt(params[:app_key])
+      Integration.create!(app_id: AppCatalog.find_by(name: "Datadog").id,
                           provisioner_id: 2, # TODO: current_user.id not work here
-                          label: "-",
+                          label: integration_label,
                           last_refresh_at: Time.now,
-                          credentials: { api_key: params[:api_key], app_key: params[:app_key] }
+                          credentials: {
+                            api_key: encrypted_api_key,
+                            app_key: encrypted_app_key
+                          },
+                          workspace_id: workspace_id
       )
       users.map do |user|
-        new_user = IntegrationUser.create!(integration_id: Integration.last.id,
-                                integration_info: { id: user["id"],
-                                                    name: user["attributes"]["name"],
-                                                    email: user["attributes"]["email"],
-                                                    status: user["attributes"]["status"],
-                                                    roles: user["relationships"]["roles"]["data"].map { |role| roles[role["id"]] }
+        IntegrationUser.create!(integration_id: Integration.last.id,
+                                integration_info: {
+                                  id: user["id"],
+                                  name: user["attributes"]["name"],
+                                  email: user["attributes"]["email"],
+                                  status: user["attributes"]["status"],
+                                  roles: user["relationships"]["roles"]["data"].map { |role| roles[role["id"]] }
                                 }
         )
-        new_integration_users << new_user
       end
     end
-    render json: new_integration_users
+    render json: { message: "Integrated successfully!" }
   rescue StandardError => e
     render json: { error: e.message }, status: :internal_server_error
   end

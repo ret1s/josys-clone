@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_01_20_015602) do
+ActiveRecord::Schema[8.0].define(version: 2025_01_20_071249) do
   create_table "app_catalogs", force: :cascade do |t|
     t.string "name", null: false
     t.string "integration_type", null: false
@@ -34,6 +34,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_01_20_015602) do
     t.datetime "last_refresh_at"
     t.json "credentials"
     t.integer "provisioner_id", null: false
+    t.string "workspace_id"
     t.index ["app_id"], name: "index_integrations_on_app_id"
     t.index ["provisioner_id"], name: "index_integrations_on_provisioner_id"
   end
