@@ -17,3 +17,111 @@
 /*
  *= require table_styles
  */
+
+.logout-button {
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+    padding: 8px 20px; /* Adjusted padding */
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px; /* Adjusted font size */
+    transition: background-color 0.3s ease;
+}
+
+.logout-button:hover {
+    background-color: #c82333;
+}
+
+.app-integrator-title {
+    text-align: center;
+    font-size: 36px; /* Increased font size */
+    font-weight: bold;
+    margin: 20px 0;
+    color: #4CAF50; /* Changed color to green */
+    font-family: 'Arial', sans-serif; /* Changed font family */
+}
+
+.delete-button {
+    background-color: #dc3545; /* Red color */
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.delete-button:hover {
+    background-color: #c82333;
+}
+
+.integrate-button {
+    background-color: #28a745; /* Green color */
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.integrate-button:hover {
+    background-color: #218838;
+}
+
+.view-button {
+    background-color: #007bff; /* Blue color */
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.view-button:hover {
+    background-color: #0056b3;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+.dropdown-content div {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content div:hover {
+    background-color: #f1f1f1;
+}
+
+.show {
+    display: block;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+}
+
+p, div, span, button, input, table, th, td {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+}
+

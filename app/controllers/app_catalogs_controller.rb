@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class AppCatalogsController < ApplicationController
+  before_action :authenticate_user!
   before_action :set_app_catalog, only: [ :show, :edit, :update, :destroy ]
   skip_before_action :verify_authenticity_token, only: [ :create ]
 
@@ -24,7 +25,7 @@ class AppCatalogsController < ApplicationController
     if @app_catalog.save
       render json: @app_catalog, status: :created, location: @app_catalog
     else
-      render json: @app_catalog.errors, status: :unprocessable_entity
+      render json: @app_catalog.errors, status: :bad_request
     end
   end
 
@@ -36,7 +37,7 @@ class AppCatalogsController < ApplicationController
     if @app_catalog.update(app_catalog_params)
       render json: @app_catalog, status: :ok, location: @app_catalog
     else
-      render json: @app_catalog.errors, status: :unprocessable_entity
+      render json: @app_catalog.errors, status: :bad_request
     end
   end
 

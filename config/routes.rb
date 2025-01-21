@@ -12,7 +12,7 @@ Rails.application.routes.draw do
 
   scope "api" do
     # App Integration endpoints
-    post "datadog/users", to: "datadog#get_all_users"
+    post "datadog/integrate", to: "datadog#integrate"
     post "datadog/disable", to: "datadog#disable_user"
     post "datadog/test", to: "datadog#get_user_test"
     post "bitbucket/users", to: "bitbucket#get_all_users"
@@ -20,6 +20,7 @@ Rails.application.routes.draw do
     post "app_catalogs", to: "app_catalogs#create"
     # Integration endpoints
     resources :integration, only: [ :new, :create, :destroy ]
+    get "integrations/:app_id", to: "integration#user_integrations"
   end
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)

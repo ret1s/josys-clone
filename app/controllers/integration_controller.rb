@@ -21,13 +21,23 @@ class IntegrationController < ApplicationController
     if @integration.save
       render json: @integration, status: :created, location: @integration
     else
-      render json: @integration.errors, status: :unprocessable_entity
+      render json: @integration.errors, status: :bad_request
     end
   end
 
   def destroy
     @integration.destroy
     head :no_content
+  end
+
+  def user_integrations
+    app_id = params[:app_id]
+
+    @integrations = Integration.where(app_id: app_id, provisioner_id: current_user.id)
+
+    respond_to do |format|
+      format.json { render json: @integrations }
+    end
   end
 
   private
@@ -38,6 +48,6 @@ class IntegrationController < ApplicationController
   end
 
   def integration_params
-    params.require(:integration).permit(:label, :app_id, :provisioner_id, :last_refresh_at, :credentials)
+    params.require(:integration).permit(:label, :app_id, :provisioner_id, :last_refresh_at, :credentials, :workspace_id)
   end
 end
