@@ -1,7 +1,7 @@
 class DatadogController < ApplicationController
   include EncryptionHelper
-  before_action :authenticate_user!, only: [ :disable_user, :integrate, :get_user_test ]
-  skip_before_action :verify_authenticity_token, only: [ :disable_user, :integrate, :get_user_test ]
+  before_action :authenticate_user!, only: [ :disable_user, :integrate]
+  skip_before_action :verify_authenticity_token, only: [ :disable_user, :integrate ]
 
   def integrate
     workspace_id = DatadogService.get_workspace_id(params[:api_key], params[:app_key])
@@ -29,6 +29,10 @@ class DatadogController < ApplicationController
                                   name: user["attributes"]["name"],
                                   email: user["attributes"]["email"],
                                   status: user["attributes"]["status"],
+                                  service_account: user["attributes"]["service_account"],
+                                  verified: user["attributes"]["verified"],
+                                  mfa_enabled: user["attributes"]["mfa_enabled"],
+                                  disabled: user["attributes"]["disabled"],
                                   roles: user["relationships"]["roles"]["data"].map { |role| roles[role["id"]] }
                                 }
         )
@@ -47,31 +51,6 @@ class DatadogController < ApplicationController
   #   roles = response["included"].select { |item| item["type"] == "roles" }.map { |role| [ role["id"], role["attributes"]["name"] ] }.to_h
   #
   # end
-
-  # This is a test endpoint to parse the response from Datadog API
-  def get_user_test
-    response = DatadogService.get_all_users(params[:api_key], params[:app_key])
-    users = response["data"]
-    roles = response["included"].select { |item| item["type"] == "roles" }.map { |role| [ role["id"], role["attributes"]["name"] ] }.to_h
-    res = users.map do |user|
-      {
-        id: user["id"],
-        name: user["attributes"]["name"],
-        email: user["attributes"]["email"],
-        status: user["attributes"]["status"],
-        roles: user["relationships"]["roles"]["data"].map { |role| roles[role["id"]] }
-      }
-    end
-    render json: res
-  rescue StandardError => e
-    render json: { error: e.message }, status: :internal_server_error
-  end
-
-  # This is a test endpoint to get the current user
-  def get_current_user
-    logger.info "Current user id: #{current_user.id}"
-    render json: { current_user: current_user }
-  end
 
   def disable_user
     DatadogService.disable_user(params[:id], params[:api_key], params[:app_key])
