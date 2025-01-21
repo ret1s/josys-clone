@@ -8,29 +8,29 @@
 <table>
   <thead>
   <tr>
-    <th>ID</th>
-    <th>Name</th>
-    <th>Integration Type</th>
-    <th>Delete</th>
-    <th>Integrate</th>
-    <th>View</th>
+    <th class="id-column">ID</th>
+    <th class="name-column">Name</th>
+    <th class="integration-type-column">Integration Type</th>
+    <th class="integrate-column">Integrate</th>
+    <th class="view-column">View</th>
+    <th class="delete-column">Delete</th>
   </tr>
   </thead>
   <tbody>
   <% @app_catalogs.each do |app_catalog| %>
     <tr>
-      <td><%= app_catalog.id %></td>
-      <td><%= app_catalog.name %></td>
-      <td><%= app_catalog.integration_type %></td>
-      <td>
-        <button class="delete-button" data-id="<%= app_catalog.id %>">Delete</button>
-      </td>
-      <td>
+      <td class="id-column"><%= app_catalog.id %></td>
+      <td class="name-column"><%= app_catalog.name %></td>
+      <td class="integration-type-column"><%= app_catalog.integration_type %></td>
+      <td class="integrate-column">
         <button class="integrate-button" data-id="<%= app_catalog.id %>" data-user-id="<%= current_user.id %>">Integrate</button>
       </td>
-      <td>
+      <td class="view-column">
         <button class="view-button" data-app-id="<%= app_catalog.id %>">View</button>
         <div id="dropdown-<%= app_catalog.id %>" class="dropdown-content"></div>
+      </td>
+      <td class="delete-column">
+        <button class="delete-button" data-id="<%= app_catalog.id %>">Delete</button>
       </td>
     </tr>
   <% end %>

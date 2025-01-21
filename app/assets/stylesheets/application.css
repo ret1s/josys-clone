@@ -42,6 +42,11 @@
     font-family: 'Arial', sans-serif; /* Changed font family */
 }
 
+td {
+    font-size: 16px; /* Set font size to 14px */
+    padding: 10px 15px; /* Add padding for better spacing */
+}
+
 .delete-button {
     background-color: #dc3545; /* Red color */
     color: #fff;
@@ -197,4 +202,44 @@ p, div, span, button, input, table, th, td {
 
 .label-item:hover {
     background-color: #e9e9e9;
+}
+
+/* Set specific widths for table columns */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th.id-column, td.id-column {
+    width: 10%;
+}
+
+th.name-column, td.name-column {
+    width: 45%;
+}
+
+th.integration-type-column, td.integration-type-column {
+    width: 45%;
+}
+
+/* Set specific widths and styles for delete, integrate, and view columns */
+th.delete-column, td.delete-column {
+    width: 10%;
+    text-align: center;
+}
+
+th.integrate-column, td.integrate-column {
+    width: 10%;
+    text-align: center;
+}
+
+th.view-column, td.view-column {
+    width: 10%;
+    text-align: center;
 }
