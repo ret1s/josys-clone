@@ -38,6 +38,6 @@ class IntegrationController < ApplicationController
   end
 
   def integration_params
-    params.require(:integration).permit(:label, :app_id, :provisioner_id, :api_key, :app_key)
+    params.require(:integration).permit(:label, :app_id, :provisioner_id, :last_refresh_at, :credentials)
   end
 end
