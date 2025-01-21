@@ -30,8 +30,9 @@
       </td>
       <td>
         <button class="view-button" data-app-id="<%= app_catalog.id %>">View</button>
-        <div class="dropdown-content" id="dropdown-<%= app_catalog.id %>"></div>
-      </td>    </tr>
+        <div id="dropdown-<%= app_catalog.id %>" class="dropdown-content"></div>
+      </td>
+    </tr>
   <% end %>
   </tbody>
 </table>
@@ -123,7 +124,7 @@
             });
     });
 
-    document.querySelectorAll('.delete-app').forEach(button => {
+    document.querySelectorAll('.delete-button').forEach(button => {
         button.addEventListener('click', function() {
             const appCatalogId = this.getAttribute('data-id');
 
@@ -134,17 +135,17 @@
                     'X-CSRF-Token': '<%= form_authenticity_token %>'
                 }
             })
-                .then(response => {
-                    if (response.status === 204) {
-                        location.reload();
-                    } else {
-                        alert('Failed to delete app!');
-                    }
-                });
+              .then(response => {
+                  if (response.status === 204) {
+                      location.reload();
+                  } else {
+                      alert('Failed to delete app!');
+                  }
+              });
         });
     });
 
-    document.querySelectorAll('.add-integration').forEach(button => {
+    document.querySelectorAll('.integrate-button').forEach(button => {
         button.addEventListener('click', function() {
             const appCatalogId = this.getAttribute('data-id');
             const userId = this.getAttribute('data-user-id');
@@ -208,6 +209,5 @@
             location.reload();
         }, 1000);
     }
-
 
 </script>
