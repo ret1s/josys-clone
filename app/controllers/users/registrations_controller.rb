@@ -30,10 +30,10 @@ class Users::RegistrationsController < Devise::RegistrationsController
   # end
 
   # GET /resource/cancel
-  # Forces the session data which is usually expired after sign
+  # Forces the sessions data which is usually expired after sign
   # in to be expired now. This is useful if the user wants to
   # cancel oauth signing in/up in the middle of the process,
-  # removing all OAuth session data.
+  # removing all OAuth sessions data.
   # def cancel
   #   super
   # end

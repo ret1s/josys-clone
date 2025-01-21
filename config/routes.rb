@@ -21,6 +21,7 @@ Rails.application.routes.draw do
     # Integration endpoints
     resources :integration, only: [ :new, :create, :destroy ]
     get "integrations/:app_id", to: "integration#user_integrations"
+    get "integrations/:id/users", to: "integration#integration_users"
   end
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)

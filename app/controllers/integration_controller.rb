@@ -1,5 +1,5 @@
 class IntegrationController < ApplicationController
-  skip_before_action :verify_authenticity_token, only: [ :destroy ]
+  skip_before_action :verify_authenticity_token, only: [ :destroy, :create ]
   before_action :set_integration, only: [ :show, :destroy ]
 
   def index
@@ -37,6 +37,16 @@ class IntegrationController < ApplicationController
 
     respond_to do |format|
       format.json { render json: @integrations }
+    end
+  end
+
+  def integration_users
+    integration = Integration.find_by(id: params[:id])
+    if integration
+      users = IntegrationUser.where(integration_id: integration.id)
+      render json: users
+    else
+      render json: { error: "Integration not found" }, status: :not_found
     end
   end
 
