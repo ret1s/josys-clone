@@ -14,22 +14,28 @@ class DatadogController < ApplicationController
     encrypted_api_key = encrypt(params[:api_key])
     encrypted_app_key = encrypt(params[:app_key])
 
-    begin
-      Integration.create!(app_id: App.find_by(name: "Datadog").id,
-                          provisioner_id: current_user.id, # TODO: set a fixed value here if wanna test in postman easily
-                          label: integration_label,
-                          last_refresh_at: Time.now,
-                          credentials: {
-                            api_key: encrypted_api_key,
-                            app_key: encrypted_app_key
-                          },
-                          workspace_id: workspace_id
-      )
-    rescue StandardError
-      raise "Integration already exists"
-    end
+    ActiveRecord::Base.transaction do
+      begin
+        integration = Integration.create!(app_id: App.find_by(name: "Datadog").id,
+                                          provisioner_id: current_user.id, # TODO: set a fixed value here if wanna test in postman easily
+                                          label: integration_label,
+                                          last_refresh_at: Time.now,
+                                          credentials: {
+                                            api_key: encrypted_api_key,
+                                            app_key: encrypted_app_key
+                                          },
+                                          workspace_id: workspace_id
+        )
+      rescue StandardError
+        raise "Integration already exists"
+      end
 
-    GetAllUsersJob.perform_later(params[:api_key], params[:app_key], Integration.last.id)
+      begin
+        GetAllUsersJob.perform_later(params[:api_key], params[:app_key], integration.id)
+      rescue StandardError
+        raise "Error while fetching users"
+      end
+    end
 
     render json: { message: "Integrated successfully!" }
   rescue StandardError => e
