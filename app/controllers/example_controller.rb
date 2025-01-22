@@ -1,5 +1,5 @@
 class ExampleController < ApplicationController
   def index
-    @app_catalogs = AppCatalog.includes(:integrations)
+    @apps = App.includes(:integrations)
   end
 end

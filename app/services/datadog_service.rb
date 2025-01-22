@@ -19,7 +19,7 @@ class DatadogService
     if res.is_a?(Net::HTTPSuccess)
       JSON.parse(res.body)["orgs"].first["public_id"]
     else
-      raise "Error: #{res.code} - #{res.body}"
+      raise "Invalid credentials: #{res.code} - #{res.body}"
     end
   end
 

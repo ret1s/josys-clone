@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class Integration < ApplicationRecord
-  belongs_to :app, class_name: "AppCatalog"
+  belongs_to :app, class_name: "App"
   belongs_to :provisioner, class_name: "User"
   has_many :integration_users, foreign_key: :integration_id, dependent: :destroy
   validates :label, presence: true

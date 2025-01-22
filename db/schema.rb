@@ -10,8 +10,8 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_01_20_071249) do
-  create_table "app_catalogs", force: :cascade do |t|
+ActiveRecord::Schema[8.0].define(version: 2025_01_22_082018) do
+  create_table "apps", force: :cascade do |t|
     t.string "name", null: false
     t.string "integration_type", null: false
     t.datetime "created_at", null: false
@@ -19,7 +19,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_01_20_071249) do
   end
 
   create_table "integration_users", force: :cascade do |t|
-    t.string "integration_info", null: false
+    t.json "integration_info"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "integration_id"
@@ -35,6 +35,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_01_20_071249) do
     t.json "credentials"
     t.integer "provisioner_id", null: false
     t.string "workspace_id"
+    t.index %w[app_id provisioner_id workspace_id], name: "index_integrations_on_app_provisioner_workspace", unique: true
     t.index ["app_id"], name: "index_integrations_on_app_id"
     t.index ["provisioner_id"], name: "index_integrations_on_provisioner_id"
   end
@@ -51,6 +52,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_01_20_071249) do
   end
 
   add_foreign_key "integration_users", "integrations"
-  add_foreign_key "integrations", "app_catalogs", column: "app_id"
+  add_foreign_key "integrations", "apps"
   add_foreign_key "integrations", "users", column: "provisioner_id"
 end

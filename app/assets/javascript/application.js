@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', function() {
             event.stopPropagation(); // Prevent the click event from propagating to the document
             const appId = this.getAttribute('data-app-id');
             const dropdown = document.getElementById(`dropdown-${appId}`);
-            fetch(`/api/integrations/${appId}`)
+            fetch(`/integrations/${appId}`)
                 .then(response => response.json())
                 .then(data => {
                     dropdown.innerHTML = ''; // Clear previous content
@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         labelItem.classList.add('label-item');
                         dropdown.appendChild(labelItem);
                     });
+                    console.log('Fetched integrations:', data);
                     dropdown.classList.add('show'); // Show the dropdown
                 })
                 .catch(error => console.error('Error fetching integrations:', error));
@@ -28,7 +29,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Use event delegation to handle clicks on label-item elements
     document.addEventListener('click', function(event) {
         if (event.target.classList.contains('label-item')) {
-            alert(`Integration ID: ${event.target.getAttribute('data-integration-id')}`);
+            console.log(`Integration ID: ${event.target.getAttribute('data-integration-id')}`);
         }
     });
 
