@@ -1,7 +1,6 @@
 Rails.application.routes.draw do
   devise_for :users
-  resources :app_catalogs
-  resources :integration, only: [ :new, :create, :destroy ]
+  resources :app
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -9,14 +8,16 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
   get "example/index"
 
-  scope "api" do
-    # Integration endpoints
-    post "datadog/users", to: "datadog#get_all_users"
-    post "datadog/disable", to: "datadog#disable_user"
-    post "bitbucket/users", to: "bitbucket#get_all_users"
-    # App Catalog endpoints
-    post "app_catalogs", to: "app_catalogs#create"
-  end
+  # App Integration endpoints
+  post "datadog/create", to: "datadog#create"
+  post "datadog/disable", to: "datadog#disable_user"
+  post "bitbucket/users", to: "bitbucket#get_all_users"
+  # App Catalog endpoints
+  # post "apps", to: "app#create"
+  # Integration endpoints
+  resources :integration, only: [ :new, :create, :destroy ]
+  get "integrations/:app_id", to: "integration#user_integrations"
+  get "integrations/:id/users", to: "integration#integration_users"
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest

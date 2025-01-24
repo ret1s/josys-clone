@@ -1,6 +1,6 @@
 require "test_helper"
 
-class CustomSessionControllerTest < ActionDispatch::IntegrationTest
+class GetAllUsersJobTest < ActiveJob::TestCase
   # test "the truth" do
   #   assert true
   # end
