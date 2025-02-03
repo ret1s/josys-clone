@@ -1,0 +1,27 @@
+<%= form_with(model: app) do |form| %>
+  <% if app.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(app.errors.count, "error") %> prohibited this app from being saved:</h2>
+
+      <ul>
+        <% app.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.label :integration_type %>
+    <%= form.text_field :integration_type %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

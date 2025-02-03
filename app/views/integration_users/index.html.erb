@@ -1,0 +1,25 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Integration users" %>
+
+<h1>Integration users</h1>
+
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Integration Info</th>
+  </tr>
+  </thead>
+
+  <tbody>
+  <% @integration_users.each do |integration_user| %>
+    <tr>
+      <td><%= integration_user.id %></td>
+      <td><%= integration_user.integration_info %></td>
+    </tr>
+  <% end %>
+  </tbody>
+</table>
+
+<%#= link_to "New integration user", new_integration_user_path %>

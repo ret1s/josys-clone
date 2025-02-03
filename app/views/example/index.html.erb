@@ -1,39 +1,46 @@
 <!-- app/views/home/index.html.erb -->
-<h1>App Integrator Module</h1>
+<h1 class="app-integrator-title">APP INTEGRATOR MODULE</h1>
 <div class="app-catalog-header">
-  <h2>App Catalogs</h2>
   <button id="create-app-catalog">Add New App</button>
 </div>
 <table>
   <thead>
   <tr>
-    <th>Name</th>
-    <th>Integration Type</th>
-    <th>Delete</th>
-    <th>Integrate</th>
+    <th class="id-column">ID</th>
+    <th class="name-column">Name</th>
+    <th class="integration-type-column">Integration Type</th>
+    <th class="integrate-column">Integrate</th>
+    <th class="view-column">View</th>
+    <th class="delete-column">Delete</th>
   </tr>
   </thead>
   <tbody>
-  <% @app_catalogs.each do |app_catalog| %>
+  <% @apps.each do |app| %>
     <tr>
-      <td><%= app_catalog.name %></td>
-      <td><%= app_catalog.integration_type %></td>
-      <td>
-        <button class="delete-app" data-id="<%= app_catalog.id %>">Delete</button>
+      <td class="id-column"><%= app.id %></td>
+      <td class="name-column"><%= app.name %></td>
+      <td class="integration-type-column"><%= app.integration_type %></td>
+      <td class="integrate-column">
+        <button class="integrate-button" data-id="<%= app.id %>" data-user-id="<%= current_user.id %>">Integrate</button>
       </td>
-      <td>
-        <a href="/app_catalogs/<%= app_catalog.id %>/integrate">Integrate</a>
+      <td class="view-column">
+        <button class="view-button" data-app-id="<%= app.id %>">View</button>
+        <div id="dropdown-<%= app.id %>" class="dropdown-content"></div>
+      </td>
+      <td class="delete-column">
+        <button class="delete-button" data-id="<%= app.id %>">Delete</button>
       </td>
     </tr>
   <% end %>
   </tbody>
 </table>
-<%= link_to "Logout", destroy_user_session_path, method: :delete, class: "button" %>
+<div id="integrations-list"></div>
+<%= button_to "Logout", destroy_user_session_path, method: :delete, class: "button logout-button", form: { class: "logout-button-form" } %>
 
 <div id="app-catalog-modal" class="modal">
   <div class="modal-content">
     <span class="close">&times;</span>
-    <h2>Create New App Catalog</h2>
+    <h2>Create New App</h2>
     <form id="app-catalog-form">
       <div class="field">
         <label for="app-catalog-name">Name</label>
@@ -50,13 +57,47 @@
   </div>
 </div>
 
+<div id="app-integration-modal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Create New Datadog Integration</h2>
+    <form id="app-integration-form">
+      <div class="field">
+        <label for="app-key">Label</label>
+        <input type="text" id="label" name="label" required>
+      </div>
+      <div class="field">
+        <label for="api-key">API Key</label>
+        <input type="text" id="api-key" name="api-key" required>
+      </div>
+      <div class="field">
+        <label for="app-key">Application Key</label>
+        <input type="text" id="app-key" name="app-key" required>
+      </div>
+      <div class="actions">
+        <button type="submit">OK</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="success-modal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Success</h2>
+    <p id="success-message"></p>
+  </div>
+</div>
+
 <script>
     document.getElementById('create-app-catalog').addEventListener('click', function() {
         document.getElementById('app-catalog-modal').style.display = 'block';
     });
 
-    document.querySelector('.close').addEventListener('click', function() {
-        document.getElementById('app-catalog-modal').style.display = 'none';
+    document.querySelectorAll('.close').forEach(closeButton => {
+        closeButton.addEventListener('click', function() {
+            this.closest('.modal').style.display = 'none';
+        });
     });
 
     document.getElementById('app-catalog-form').addEventListener('submit', function(event) {
@@ -64,13 +105,13 @@
         const name = document.getElementById('app-catalog-name').value;
         const integrationType = document.getElementById('integration-type').value;
 
-        fetch('/api/app_catalogs', {
+        fetch('/app', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
                 'X-CSRF-Token': '<%= form_authenticity_token %>'
             },
-            body: JSON.stringify({ app_catalog: { name: name, integration_type: integrationType } })
+            body: JSON.stringify({ app: { name: name, integration_type: integrationType } })
         })
             .then(response => {
                 if (response.status === 201) {
@@ -81,24 +122,79 @@
             });
     });
 
-    document.querySelectorAll('.delete-app').forEach(button => {
+    document.querySelectorAll('.delete-button').forEach(button => {
         button.addEventListener('click', function() {
             const appCatalogId = this.getAttribute('data-id');
 
-            fetch(`/app_catalogs/${appCatalogId}`, {
+            fetch(`/app/${appCatalogId}`, {
                 method: 'DELETE',
                 headers: {
                     'Content-Type': 'application/json',
                     'X-CSRF-Token': '<%= form_authenticity_token %>'
                 }
             })
-                .then(response => {
-                    if (response.status === 204) {
-                        location.reload();
-                    } else {
-                        alert('Failed to delete app!');
-                    }
-                });
+              .then(response => {
+                  if (response.status === 204) {
+                      location.reload();
+                  } else {
+                      alert('Failed to delete app!');
+                  }
+              });
         });
     });
+
+    document.querySelectorAll('.integrate-button').forEach(button => {
+        button.addEventListener('click', function() {
+            const appCatalogId = this.getAttribute('data-id');
+            const userId = this.getAttribute('data-user-id');
+            document.getElementById('app-integration-modal').style.display = 'block';
+            document.getElementById('app-integration-form').dataset.appCatalogId = appCatalogId;
+            document.getElementById('app-integration-form').dataset.userId = userId;
+        });
+    });
+
+    document.querySelectorAll('.close').forEach(closeButton => {
+        closeButton.addEventListener('click', function() {
+            this.closest('.modal').style.display = 'none';
+        });
+    });
+
+    document.getElementById('app-integration-form').addEventListener('submit', function(event) {
+        event.preventDefault();
+        const api_key = document.getElementById('api-key').value;
+        const app_key = document.getElementById('app-key').value;
+        const label = document.getElementById('label').value;
+
+        fetch('/datadog/create', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-Token': '<%= form_authenticity_token %>'
+            },
+            body: JSON.stringify({ api_key: api_key, app_key: app_key, label: label })
+        })
+            .then(response => {
+                if (response.ok) {
+                    showSuccessModal('App integrated successfully!');
+                } else {
+                    return response.json().then(errorData => {
+                        if (errorData.error) {
+                            alert(errorData.error);
+                        } else {
+                            alert('Failed to integrate app!');
+                        }
+                    })
+                }
+            });
+    });
+
+    function showSuccessModal(message) {
+        const successModal = document.getElementById('success-modal');
+        document.getElementById('success-message').innerText = message;
+        successModal.style.display = 'block';
+        setTimeout(() => {
+            location.reload();
+        }, 1000);
+    }
+
 </script>

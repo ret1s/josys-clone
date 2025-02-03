@@ -1,0 +1,42 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Apps" %>
+
+<h1 class="app-integrator-title">App Integrator Module</h1>
+
+<div class="app-catalog-header">
+  <%= link_to "New App", new_app_path, class: "button no-underline", id: "create-app-catalog" %>
+</div>
+<div>
+  <%= form_with url: apps_path, method: :get, local: true, class: "search-form" do %>
+    <div class="search-box">
+      <%= label_tag :search, "Search by Name or Integration Type" %>
+      <%= text_field_tag :search, params[:search], class: "search-input" %>
+      <%= submit_tag "Search", name: nil, class: "search-button" %>
+    </div>
+  <% end %>
+</div>
+
+<table>
+  <thead>
+  <tr>
+    <th class="name-column">Name</th>
+    <th class="integration-type-column">Integration Type</th>
+    <th class="view-column"></th>
+  </tr>
+  </thead>
+
+  <tbody>
+  <% @apps.each do |app| %>
+    <tr>
+      <td><%= app.name %></td>
+      <td><%= app.integration_type %></td>
+      <td><%= link_to "View", user_integrations_integrations_path(app_id: app.id) %></td>
+<!--      <td><%#= link_to "Edit", edit_app_path(app) %></td>-->
+<!--      <td><%#= link_to "Destroy", app, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %></td>-->
+    </tr>
+  <% end %>
+  </tbody>
+</table>
+
+<%= button_to "Logout", destroy_user_session_path, method: :delete, class: "button logout-button", form: { class: "logout-button-form" } %>
