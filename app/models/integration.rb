@@ -9,13 +9,5 @@ class Integration < ApplicationRecord
   validates :provisioner_id, presence: true
   validates :credentials, presence: true
   validates :last_refresh_at, presence: true
-  validates :workspace_id, presence: true, uniqueness: true
-
-  after_destroy :reset_table_sequence
-
-  private
-
-  def reset_table_sequence
-    reset_sequence(self.class)
-  end
+  validates :workspace_id, presence: true
 end

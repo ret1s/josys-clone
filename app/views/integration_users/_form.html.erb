@@ -1,0 +1,17 @@
+<%= form_with(model: integration_user) do |form| %>
+  <% if integration_user.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(integration_user.errors.count, "error") %> prohibited this integration_user from being saved:</h2>
+
+      <ul>
+        <% integration_user.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

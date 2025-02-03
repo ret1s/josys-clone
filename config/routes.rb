@@ -1,4 +1,11 @@
 Rails.application.routes.draw do
+  resources :integration_users
+  resources :apps
+  resources :integrations do
+    collection do
+      get "user_integrations"
+    end
+  end
   devise_for :users
   resources :app
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
@@ -12,8 +19,6 @@ Rails.application.routes.draw do
   post "datadog/create", to: "datadog#create"
   post "datadog/disable", to: "datadog#disable_user"
   post "bitbucket/users", to: "bitbucket#get_all_users"
-  # App Catalog endpoints
-  # post "apps", to: "app#create"
   # Integration endpoints
   resources :integration, only: [ :new, :create, :destroy ]
   get "integrations/:app_id", to: "integration#user_integrations"

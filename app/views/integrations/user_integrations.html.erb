@@ -1,0 +1,18 @@
+<h1>User Integrations</h1>
+<table>
+  <thead>
+  <tr>
+    <th class="integration-type-column">Integration Type</th>
+    <th></th>
+  </tr>
+  </thead>
+
+  <tbody>
+  <% @integrations.each do |integration| %>
+    <tr>
+      <td><%= integration.label %></td>
+      <td><%= link_to "View", integration_users_path(integration_id: integration.id)   %></td>
+    </tr>
+  <% end %>
+  </tbody>
+</table>

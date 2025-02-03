@@ -35,7 +35,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_01_22_082018) do
     t.json "credentials"
     t.integer "provisioner_id", null: false
     t.string "workspace_id"
-    t.index %w[app_id provisioner_id workspace_id], name: "index_integrations_on_app_provisioner_workspace", unique: true
+    t.index ["app_id", "provisioner_id", "workspace_id"], name: "index_integrations_on_app_provisioner_workspace", unique: true
     t.index ["app_id"], name: "index_integrations_on_app_id"
     t.index ["provisioner_id"], name: "index_integrations_on_provisioner_id"
   end

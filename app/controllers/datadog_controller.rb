@@ -36,13 +36,12 @@ class DatadogController < ApplicationController
     render json: { error: e.message }, status: :internal_server_error
   end
 
-  # def refresh
-  #   workspace_id = DatadogService.get_workspace_id(params[:api_key], params[:app_key])
-  #   response = DatadogService.get_all_users(params[:api_key], params[:app_key])
-  #   users = response["data"]
-  #   roles = response["included"].select { |item| item["type"] == "roles" }.map { |role| [ role["id"], role["attributes"]["name"] ] }.to_h
-  #
-  # end
+  def refresh
+    response = DatadogService.get_all_users(params[:api_key], params[:app_key])
+    users = response["data"]
+    roles = response["included"].select { |item| item["type"] == "roles" }.map { |role| [ role["id"], role["attributes"]["name"] ] }.to_h
+
+  end
 
   def disable_user
     DatadogService.disable_user(params[:id], params[:api_key], params[:app_key])
