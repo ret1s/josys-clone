@@ -2,8 +2,9 @@
 <table>
   <thead>
   <tr>
-    <th class="integration-type-column">Integration Type</th>
-    <th></th>
+    <th class="integration-type-column">Label</th>
+    <th class="action-column"></th>
+    <th class="action-column"></th>
   </tr>
   </thead>
 
@@ -12,7 +13,10 @@
     <tr>
       <td><%= integration.label %></td>
       <td><%= link_to "View", integration_users_path(integration_id: integration.id)   %></td>
+      <td><%= link_to "Delete", integration_path(integration), method: :delete, data: { confirm: "Are you sure?" } %></td>
     </tr>
   <% end %>
   </tbody>
 </table>
+
+<button onclick="window.history.back()" class="view-button">Back</button>

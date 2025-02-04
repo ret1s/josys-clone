@@ -16,7 +16,7 @@ class DatadogController < ApplicationController
 
     begin
       integration = Integration.create!(app_id: App.find_by(name: "Datadog").id,
-                                        provisioner_id: current_user.id, # TODO: set a fixed value here if wanna test in postman easily
+                                        provisioner_id: current_user.id,
                                         label: integration_label,
                                         last_refresh_at: Time.now,
                                         credentials: {
@@ -37,10 +37,15 @@ class DatadogController < ApplicationController
   end
 
   def refresh
-    response = DatadogService.get_all_users(params[:api_key], params[:app_key])
-    users = response["data"]
-    roles = response["included"].select { |item| item["type"] == "roles" }.map { |role| [ role["id"], role["attributes"]["name"] ] }.to_h
+    begin
+      response = DatadogService.get_all_users(params[:api_key], params[:app_key])
+      users = response["data"]
+      roles = response["included"].select { |item| item["type"] == "roles" }.map { |role| [ role["id"], role["attributes"]["name"] ] }.to_h
 
+      # TODO
+    rescue StandardError => e
+      render json: { error: e.message }, status: :internal_server_error
+    end
   end
 
   def disable_user

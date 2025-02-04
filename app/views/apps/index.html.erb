@@ -4,9 +4,9 @@
 
 <h1 class="app-integrator-title">App Integrator Module</h1>
 
-<div class="app-catalog-header">
-  <%= link_to "New App", new_app_path, class: "button no-underline", id: "create-app-catalog" %>
-</div>
+<!--<div class="app-catalog-header">-->
+  <%#= link_to "New App", new_app_path, class: "button no-underline", id: "create-app-catalog" %>
+<!--</div>-->
 <div>
   <%= form_with url: apps_path, method: :get, local: true, class: "search-form" do %>
     <div class="search-box">
@@ -22,7 +22,8 @@
   <tr>
     <th class="name-column">Name</th>
     <th class="integration-type-column">Integration Type</th>
-    <th class="view-column"></th>
+    <th class="action-column"></th>
+    <th class="action-column"></th>
   </tr>
   </thead>
 
@@ -32,8 +33,7 @@
       <td><%= app.name %></td>
       <td><%= app.integration_type %></td>
       <td><%= link_to "View", user_integrations_integrations_path(app_id: app.id) %></td>
-<!--      <td><%#= link_to "Edit", edit_app_path(app) %></td>-->
-<!--      <td><%#= link_to "Destroy", app, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %></td>-->
+      <td><%= link_to "Integrate" %></td>
     </tr>
   <% end %>
   </tbody>
