@@ -122,11 +122,6 @@ td {
 
 body {
     font-family: 'Roboto', sans-serif;
-    /*display: flex;*/
-    /*justify-content: center;*/
-    /*align-items: center;*/
-    /*height: 100vh;*/
-    /*margin: 0;*/
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -284,7 +279,7 @@ th.integrate-column, td.integrate-column {
     text-align: center;
 }
 
-th.view-column, td.view-column {
+th.action-column, td.action-column {
     width: 10%;
     text-align: center;
 }
