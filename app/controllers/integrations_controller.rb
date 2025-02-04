@@ -72,5 +72,4 @@ class IntegrationsController < ApplicationController
     def integration_params
       params.fetch(:integration, {})
     end
-
 end
