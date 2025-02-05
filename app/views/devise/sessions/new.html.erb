@@ -2,6 +2,8 @@
   <h1 class="login-title">LOGIN</h1>
   <div class="login-container">
     <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
+
       <div class="field">
         <%= f.label :email %>
         <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
@@ -13,7 +15,7 @@
       </div>
 
       <div class="actions">
-        <%= f.submit "Log in" %>
+        <%= f.submit "Log in", class: "btn btn-secondary" %>
       </div>
 
       <div class="register-link">
@@ -21,4 +23,4 @@
       </div>
     <% end %>
   </div>
-</div>/div>
+</div>
