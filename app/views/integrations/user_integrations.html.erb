@@ -1,10 +1,11 @@
-<h1>User Integrations</h1>
+<h1>Integrations</h1>
 <table>
   <thead>
   <tr>
     <th class="integration-type-column">Label</th>
-    <th class="action-column"></th>
-    <th class="action-column"></th>
+    <th class="integration-type-column">Updated Time</th>
+    <th class="action-column">View</th>
+    <th class="action-column">Delete</th>
   </tr>
   </thead>
 
@@ -12,11 +13,14 @@
   <% @integrations.each do |integration| %>
     <tr>
       <td><%= integration.label %></td>
-      <td><%= link_to "View", integration_users_path(integration_id: integration.id)   %></td>
-      <td><%= link_to "Delete", integration_path(integration), method: :delete, data: { confirm: "Are you sure?" } %></td>
+      <td><%= integration.updated_at %></td>
+      <td class="view-column"><%= link_to "View", integration_users_path(integration_id: integration.id), class: "view-button no-underline"   %></td>
+      <td class="delete-column"><%= link_to "Delete", integration_path(integration), method: :delete, data: { confirm: "Are you sure?" }, class: "delete-button no-underline" %></td>
     </tr>
   <% end %>
   </tbody>
 </table>
 
-<button onclick="window.history.back()" class="view-button">Back</button>
+<%= link_to "Back", apps_path, class: "btn btn-secondary" %>
+
+

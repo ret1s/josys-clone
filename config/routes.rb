@@ -15,12 +15,13 @@ Rails.application.routes.draw do
   get "example/index"
 
   # App Integration endpoints
+  get "datadog/new", to: "datadog#new"
   post "datadog/create", to: "datadog#create"
   post "datadog/disable", to: "datadog#disable_user"
   post "bitbucket/users", to: "bitbucket#get_all_users"
   # Integration endpoints
-  get "integrations/:app_id", to: "integration#user_integrations"
-  get "integrations/:id/users", to: "integration#integration_users"
+  get "integrations/:app_id", to: "integrations#user_integrations"
+  get "integrations/:id/users", to: "integrations#integration_users"
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest

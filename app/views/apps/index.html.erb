@@ -22,8 +22,8 @@
   <tr>
     <th class="name-column">Name</th>
     <th class="integration-type-column">Integration Type</th>
-    <th class="action-column"></th>
-    <th class="action-column"></th>
+    <th class="action-column">View</th>
+    <th class="action-column">Integrate</th>
   </tr>
   </thead>
 
@@ -32,10 +32,9 @@
     <tr>
       <td><%= app.name %></td>
       <td><%= app.integration_type %></td>
-      <td><%= link_to "View", user_integrations_integrations_path(app_id: app.id) %></td>
-      <td><%= link_to "Integrate" %></td>
-    </tr>
-  <% end %>
+      <td class="view-column"><%= link_to "View", user_integrations_integrations_path(app_id: app.id), class: "view-button no-underline", id: "view-app-catalog" %></td>
+      <td class="integrate-column"><%= link_to "Integrate", datadog_new_path, class: "integrate-button no-underline", id: "create-app-catalog" %></td>
+    </tr>  <% end %>
   </tbody>
 </table>
 

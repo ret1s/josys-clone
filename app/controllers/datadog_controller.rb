@@ -1,18 +1,24 @@
 class DatadogController < ApplicationController
   include EncryptionHelper
-  before_action :authenticate_user!, only: [ :disable_user, :create ]
-  skip_before_action :verify_authenticity_token, only: [ :disable_user, :create ]
+  before_action :authenticate_user!, only: [ :disable_user, :new, :create ]
+  skip_before_action :verify_authenticity_token, only: [ :disable_user, :new, :create ]
+
+  def new
+    @integration = Integration.new
+  end
 
   def create
     begin
-      workspace_id = DatadogService.get_workspace_id(params[:api_key], params[:app_key])
+      workspace_id = DatadogService.get_workspace_id(params[:integration][:api_key], params[:integration][:app_key])
     rescue StandardError
-      raise "Invalid credentials"
+      flash[:notice] = "Invalid credentials"
+      redirect_to datadog_new_path
+      return
     end
 
-    integration_label = params[:label].blank? ? "-": params[:label]
-    encrypted_api_key = encrypt(params[:api_key])
-    encrypted_app_key = encrypt(params[:app_key])
+    integration_label = params[:integration][:label].blank? ? "-" : params[:integration][:label]
+    encrypted_api_key = encrypt(params[:integration][:api_key])
+    encrypted_app_key = encrypt(params[:integration][:app_key])
 
     begin
       integration = Integration.create!(app_id: App.find_by(name: "Datadog").id,
@@ -26,16 +32,18 @@ class DatadogController < ApplicationController
                                         workspace_id: workspace_id
       )
     rescue StandardError
-      raise "Integration already exists"
+      flash[:notice] = "Integration already exists"
+      redirect_to datadog_new_path
+      return
     end
 
-    GetAllUsersJob.perform_later(params[:api_key], params[:app_key], integration.id)
+    GetAllUsersJob.perform_later(params[:integration][:api_key], params[:integration][:app_key], integration.id)
 
-    render json: { message: "Integrated successfully!" }
+    redirect_to user_integrations_integrations_path(app_id: integration.app_id), notice: "Integrated successfully!"
   rescue StandardError => e
-    render json: { error: e.message }, status: :internal_server_error
+    flash[:notice] = "Internal Server Error"
+    redirect_to datadog_new_path
   end
-
   def refresh
     begin
       response = DatadogService.get_all_users(params[:api_key], params[:app_key])
@@ -53,5 +61,11 @@ class DatadogController < ApplicationController
     head :no_content
   rescue StandardError => e
     render json: { error: e.message }, status: :internal_server_error
+  end
+
+  private
+
+  def integration_params
+    params.require(:integration).permit(:api_key, :app_key, :label)
   end
 end

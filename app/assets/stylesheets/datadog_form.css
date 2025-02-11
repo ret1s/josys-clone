@@ -1,0 +1,54 @@
+/* app/assets/stylesheets/datadog_form.css */
+
+.datadog-form-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.datadog-form-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.datadog-form-container .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.datadog-form-container label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.datadog-form-container input[type="text"] {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.datadog-form-container input[type="submit"] {
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.datadog-form-container input[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+.notice {
+    color: red;
+    text-align: center;
+    margin-bottom: 20px;
+}
