@@ -17,9 +17,10 @@
 /*
  *= require table_styles
  */
+require datadog_form
 
-.no-underline {
-    text-decoration: none;
+th.view-column, td.view-column, td.delete-column {
+    text-align: center;
 }
 
 .logout-button {
@@ -426,4 +427,8 @@ th.action-column, td.action-column {
     margin-bottom: 20px;
     font-family: 'Arial', sans-serif; /* Changed font family */
     text-align: center; /* Center align the title */
+}
+
+.no-underline {
+    text-decoration: none;
 }
