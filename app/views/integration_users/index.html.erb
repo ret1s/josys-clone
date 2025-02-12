@@ -4,11 +4,20 @@
 
 <h1>Integration users</h1>
 
-<%= link_to "Back to Apps Catalog", apps_path, class: "btn btn-secondary" %>
+<div class="button-group">
+  <%= link_to "Back", user_integrations_integrations_path(app_id: Integration.find(params[:integration_id]).app_id), class: "btn btn-secondary" %>
+  <% if Integration.find(params[:integration_id]).app_id == 1 %>
+    <%= button_to "Refresh", datadog_refresh_integration_path(params[:integration_id]), method: :post, class: "btn btn-primary" %>
+  <% elsif Integration.find(params[:integration_id]).app_id == 2 %>
+    <%= button_to "Refresh", bitbucket_refresh_integration_path(params[:integration_id]), method: :post, class: "btn btn-primary" %>
+  <% end %>
+  <button class="btn-reload btn-info" onclick="location.reload();">Reload</button>
+</div>
 
 <% if @integration_users.nil? %>
   <p>There's no user within this workspace.</p>
 <% else %>
+  <p>Total users within this workspace: <%= @integration_users.count %></p>
   <table>
     <thead>
     <% @integration_users.first.integration_info.keys.each do |key| %>

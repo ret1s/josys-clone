@@ -19,10 +19,12 @@ Rails.application.routes.draw do
   get "datadog/new", to: "datadog#new"
   post "datadog/create", to: "datadog#create"
   post "datadog/disable", to: "datadog#disable_user"
+  post "datadog/:id/refresh", to: "datadog#refresh", as: :datadog_refresh_integration
   # Bitbucket
   get "bitbucket/new", to: "bitbucket#new"
   post "bitbucket/create", to: "bitbucket#create"
   post "bitbucket/users", to: "bitbucket#get_all_users"
+  post "bitbucket/:id/refresh", to: "bitbucket#refresh", as: :bitbucket_refresh_integration
   # Integration endpoints
   get "integrations/:app_id", to: "integrations#user_integrations"
   get "integrations/:id/users", to: "integrations#integration_users"
