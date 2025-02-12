@@ -24,6 +24,11 @@ th.view-column, td.view-column, td.delete-column {
     text-align: center;
 }
 
+.button-group {
+    display: flex;
+    gap: 10px; /* Adjust the gap as needed */
+}
+
 .logout-button {
     background-color: #dc3545;
     color: #fff;
@@ -350,6 +355,21 @@ th.action-column, td.action-column {
     text-decoration: none;
     color: #fff;
     background-color: #007bff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-reload {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 400;
+    text-align: center;
+    text-decoration: none;
+    color: black;
+    background-color: antiquewhite;
     border: none;
     border-radius: 4px;
     cursor: pointer;

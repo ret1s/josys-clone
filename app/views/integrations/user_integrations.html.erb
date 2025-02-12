@@ -15,7 +15,7 @@
       <td><%= integration.label %></td>
       <td><%= integration.updated_at %></td>
       <td class="view-column"><%= link_to "View", integration_users_path(integration_id: integration.id), class: "view-button no-underline"   %></td>
-      <td class="delete-column"><%= link_to "Delete", integration_path(integration), method: :delete, data: { confirm: "Are you sure?" }, class: "delete-button no-underline" %></td>
+      <td class="delete-column"><%= button_to "Delete", integration, method: :delete, data: { confirm: "Are you sure?" }, class: "delete-button no-underline" %></td>
     </tr>
   <% end %>
   </tbody>

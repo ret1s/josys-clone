@@ -15,18 +15,14 @@ class DatadogController < ApplicationController
       return
     end
 
-    integration_label = params[:integration][:label].blank? ? "-" : params[:integration][:label]
-    encrypted_api_key = encrypt(params[:integration][:api_key])
-    encrypted_app_key = encrypt(params[:integration][:app_key])
-
     begin
       integration = Integration.create!(app_id: App.find_by(name: "Datadog").id,
                                         provisioner_id: current_user.id,
-                                        label: integration_label,
+                                        label: params[:integration][:label].blank? ? "-" : params[:integration][:label],
                                         last_refresh_at: Time.now,
                                         credentials: {
-                                          api_key: encrypted_api_key,
-                                          app_key: encrypted_app_key
+                                          api_key: encrypt(params[:integration][:api_key]),
+                                          app_key: encrypt(params[:integration][:app_key])
                                         },
                                         workspace_id: workspace_id
       )
@@ -45,12 +41,16 @@ class DatadogController < ApplicationController
   end
 
   def refresh
+    integration = Integration.find(params[:id])
+    integration_users = IntegrationUser.where(integration_id: params[:id])
+    api_key = decrypt(integration.credentials["api_key"])
+    app_key = decrypt(integration.credentials["app_key"])
+    puts("api_key: #{api_key} - app_key: #{app_key}")
     begin
-      response = DatadogService.get_all_users(params[:api_key], params[:app_key])
-      users = response["data"]
-      roles = response["included"].select { |item| item["type"] == "roles" }.map { |role| [ role["id"], role["attributes"]["name"] ] }.to_h
-
-      # TODO
+      integration_users.destroy_all
+      GetDatadogDataJob.perform_later(api_key, app_key, params[:id])
+      flash[:notice] = "Refresh successfully! Reload the page to see the changes."
+      render inline: "<script>setTimeout(function(){ location.reload(); }, 2000);</script>"
     rescue StandardError => e
       render json: { error: e.message }, status: :internal_server_error
     end
