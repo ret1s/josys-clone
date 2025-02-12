@@ -1,0 +1,54 @@
+/* app/assets/stylesheets/bitbucket_form.css */
+
+.bitbucket-form-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.bitbucket-form-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.bitbucket-form-container .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.bitbucket-form-container label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.bitbucket-form-container input[type="text"] {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.bitbucket-form-container input[type="submit"] {
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.bitbucket-form-container input[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+.notice {
+    color: red;
+    text-align: center;
+    margin-bottom: 20px;
+}

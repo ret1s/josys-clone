@@ -15,9 +15,13 @@ Rails.application.routes.draw do
   get "example/index"
 
   # App Integration endpoints
+  # Datadog
   get "datadog/new", to: "datadog#new"
   post "datadog/create", to: "datadog#create"
   post "datadog/disable", to: "datadog#disable_user"
+  # Bitbucket
+  get "bitbucket/new", to: "bitbucket#new"
+  post "bitbucket/create", to: "bitbucket#create"
   post "bitbucket/users", to: "bitbucket#get_all_users"
   # Integration endpoints
   get "integrations/:app_id", to: "integrations#user_integrations"

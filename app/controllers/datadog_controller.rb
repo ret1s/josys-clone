@@ -1,7 +1,6 @@
 class DatadogController < ApplicationController
   include EncryptionHelper
   before_action :authenticate_user!, only: [ :disable_user, :new, :create ]
-  skip_before_action :verify_authenticity_token, only: [ :disable_user, :new, :create ]
 
   def new
     @integration = Integration.new
@@ -37,13 +36,14 @@ class DatadogController < ApplicationController
       return
     end
 
-    GetAllUsersJob.perform_later(params[:integration][:api_key], params[:integration][:app_key], integration.id)
+    GetDatadogDataJob.perform_later(params[:integration][:api_key], params[:integration][:app_key], integration.id)
 
     redirect_to user_integrations_integrations_path(app_id: integration.app_id), notice: "Integrated successfully!"
   rescue StandardError => e
     flash[:notice] = "Internal Server Error"
     redirect_to datadog_new_path
   end
+
   def refresh
     begin
       response = DatadogService.get_all_users(params[:api_key], params[:app_key])
@@ -61,11 +61,5 @@ class DatadogController < ApplicationController
     head :no_content
   rescue StandardError => e
     render json: { error: e.message }, status: :internal_server_error
-  end
-
-  private
-
-  def integration_params
-    params.require(:integration).permit(:api_key, :app_key, :label)
   end
 end

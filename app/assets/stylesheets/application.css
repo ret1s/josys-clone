@@ -18,6 +18,7 @@
  *= require table_styles
  */
 require datadog_form
+require bitbucket_form
 
 th.view-column, td.view-column, td.delete-column {
     text-align: center;

@@ -1,0 +1,18 @@
+<!-- app/views/integrations/_datadog_form.html.erb -->
+<%= form_with model: integration, url: datadog_create_path, method: :post, local: true do |form| %>
+  <div>
+    <%= form.label :workspace_name, "Workspace Name" %>
+    <%= form.text_field :workspace_name %>
+  </div>
+  <div>
+    <%= form.label :access_token, "Access Token" %>
+    <%= form.text_field :access_token %>
+  </div>
+  <div>
+    <%= form.label :label, "Label" %>
+    <%= form.text_field :label %>
+  </div>
+  <div>
+    <%= form.submit "Submit" %>
+  </div>
+<% end %>
