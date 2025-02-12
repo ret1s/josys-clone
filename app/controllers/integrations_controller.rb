@@ -1,4 +1,5 @@
 class IntegrationsController < ApplicationController
+  before_action :authenticate_user!
   before_action :set_integration, only: %i[ show edit update destroy ]
 
   # GET /integrations or /integrations.json
@@ -69,7 +70,7 @@ class IntegrationsController < ApplicationController
     end
 
     # Only allow a list of trusted parameters through.
-    def integration_params
-      params.fetch(:integration, {})
+  def integration_params
+    params.require(:integration).permit!
     end
 end

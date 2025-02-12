@@ -1,10 +1,11 @@
-class GetAllUsersJob < ApplicationJob
+class GetDatadogDataJob < ApplicationJob
   queue_as :default
 
   def perform(api_key, app_key, integration_id)
     response = DatadogService.get_all_users(api_key, app_key)
     users = response["data"]
     roles = response["included"].select { |item| item["type"] == "roles" }.map { |role| [ role["id"], role["attributes"]["name"] ] }.to_h
+    puts(users)
 
     users.map do |user|
       IntegrationUser.create!(integration_id: integration_id,
@@ -20,5 +21,6 @@ class GetAllUsersJob < ApplicationJob
                                 roles: user["relationships"]["roles"]["data"].map { |role| roles[role["id"]] }
                               }
       )
-    end  end
+    end
+  end
 end

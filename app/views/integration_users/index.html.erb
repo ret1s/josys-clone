@@ -6,20 +6,24 @@
 
 <%= link_to "Back to Apps Catalog", apps_path, class: "btn btn-secondary" %>
 
-<table>
-  <thead>
-  <% @integration_users.first.integration_info.keys.each do |key| %>
-    <th><%= key %></th>
-  <% end %>
-  </thead>
+<% if @integration_users.nil? %>
+  <p>There's no user within this workspace.</p>
+<% else %>
+  <table>
+    <thead>
+    <% @integration_users.first.integration_info.keys.each do |key| %>
+      <th><%= key %></th>
+    <% end %>
+    </thead>
 
-  <tbody>
-  <% @integration_users.each do |integration_user| %>
-    <tr>
-      <% integration_user.integration_info.each do |key, value| %>
-        <td><%= value %></td>
-      <% end %>
-    </tr>
-  <% end %>
-  </tbody>
-</table>
+    <tbody>
+    <% @integration_users.each do |integration_user| %>
+      <tr>
+        <% integration_user.integration_info.each do |key, value| %>
+          <td><%= value %></td>
+        <% end %>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+<% end %>

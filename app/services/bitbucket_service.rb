@@ -2,6 +2,7 @@
 
 require "net/http"
 require "json"
+
 class BitbucketService
   API_URL = "https://api.bitbucket.org/2.0"
 
