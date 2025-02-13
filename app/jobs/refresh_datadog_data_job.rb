@@ -2,7 +2,8 @@ class RefreshDatadogDataJob < ApplicationJob
   include EncryptionHelper
   queue_as :default
 
-  def perform(integration_id)
+  def perform(*args)
+    integration_id = args[0]
     integration = Integration.find(integration_id)
     integration_users = IntegrationUser.where(integration_id: integration_id)
     api_key = decrypt(integration.credentials["api_key"])
