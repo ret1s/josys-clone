@@ -1,7 +1,8 @@
 class RefreshBitbucketDataJob < ApplicationJob
   queue_as :default
 
-  def perform(integration_id)
+  def perform(*args)
+    integration_id = args[0]
     integration = Integration.find(integration_id)
     integration_users = IntegrationUser.where(integration_id: integration_id)
     access_token = decrypt(integration.credentials["access_token"])

@@ -8,3 +8,13 @@
 #     command: "SoftDeletedRecord.due.delete_all"
 #     priority: 2
 #     schedule: at 5am every day
+
+development:
+  refresh_datadog_data_all:
+    class: RefreshDatadogDataAllJob
+    queue: default
+    schedule: every 1 day at 7:00
+  refresh_bitbucket_data_all:
+    class: RefreshBitbucketDataAllJob
+    queue: default
+    schedule: every 1 day at 7:00
