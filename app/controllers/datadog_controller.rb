@@ -41,19 +41,8 @@ class DatadogController < ApplicationController
   end
 
   def refresh
-    integration = Integration.find(params[:id])
-    integration_users = IntegrationUser.where(integration_id: params[:id])
-    api_key = decrypt(integration.credentials["api_key"])
-    app_key = decrypt(integration.credentials["app_key"])
-    puts("api_key: #{api_key} - app_key: #{app_key}")
-    begin
-      integration_users.destroy_all
-      GetDatadogDataJob.perform_later(api_key, app_key, params[:id])
-      flash[:notice] = "Refresh successfully! Reload the page to see the changes."
-      render inline: "<script>setTimeout(function(){ location.reload(); }, 2000);</script>"
-    rescue StandardError => e
-      render json: { error: e.message }, status: :internal_server_error
-    end
+    RefreshDatadogDataJob.perform_later(params[:id])
+    redirect_to user_integrations_integrations_path(app_id: App.find_by(name: "Datadog").id), notice: "Refresh successfully triggered! Reload to see the changes."
   end
 
   def disable_user
