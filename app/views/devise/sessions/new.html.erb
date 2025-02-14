@@ -1,6 +1,12 @@
 <div class="login-wrapper">
   <h1 class="login-title">LOGIN</h1>
   <div class="login-container">
+    <% if flash[:alert].present? %>
+      <div class="flash-notice" style="color: red; background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 10px; border-radius: 5px; margin-bottom: 20px;">
+        <%= flash[:alert] %>
+      </div>
+    <% end %>
+
     <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
       <%= render "devise/shared/error_messages", resource: resource %>
 
