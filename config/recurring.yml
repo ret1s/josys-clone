@@ -13,8 +13,9 @@ development:
   refresh_datadog_data_all:
     class: RefreshDatadogDataAllJob
     queue: default
-    schedule: every 1 day at 7:00
+    schedule: every day at 7am
+#    schedule: every 10 seconds
   refresh_bitbucket_data_all:
     class: RefreshBitbucketDataAllJob
     queue: default
-    schedule: every 1 day at 7:00
+    schedule: every day at 7am

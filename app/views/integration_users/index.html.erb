@@ -14,9 +14,9 @@
   <button class="btn-reload btn-info" onclick="location.reload();">Reload</button>
 </div>
 
-<% if @integration_users.nil? %>
-  <p>There's no user within this workspace.</p>
-<% else %>
+<%#= debug @integration_users %>
+
+<% if @integration_users.present? %>
   <p>Total users within this workspace: <%= @integration_users.count %></p>
   <table>
     <thead>
@@ -35,4 +35,6 @@
     <% end %>
     </tbody>
   </table>
+<% else %>
+  <p>There is no user in this workspace, or it is currently being updated. Please reload to get the latest changes.</p>
 <% end %>

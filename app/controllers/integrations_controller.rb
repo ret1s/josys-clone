@@ -69,7 +69,7 @@ class IntegrationsController < ApplicationController
       @integration = Integration.find(params.expect(:id))
     end
 
-    # Only allow a list of trusted parameters through.
+  # Only allow a list of trusted parameters through.
   def integration_params
     params.require(:integration).permit!
     end
