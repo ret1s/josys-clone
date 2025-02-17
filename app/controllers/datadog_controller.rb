@@ -1,6 +1,6 @@
 class DatadogController < ApplicationController
   include EncryptionHelper
-  before_action :authenticate_user!, only: [ :disable_user, :new, :create ]
+  before_action :authenticate_user!, only: [ :disable_user, :new, :create, :edit_user, :update_user ]
 
   def new
     @integration = Integration.new
@@ -47,8 +47,15 @@ class DatadogController < ApplicationController
 
   def disable_user
     DatadogService.disable_user(params[:id], params[:api_key], params[:app_key])
-    head :no_content
-  rescue StandardError => e
-    render json: { error: e.message }, status: :internal_server_error
+    redirect_to user_integrations_integrations_path(app_id: App.find_by(name: "Datadog").id), notice: "Disabled successfully! You have to refresh to see the changes."
+  end
+
+  def edit_user
+    @integration_user = IntegrationUser.find_by(id: params[:id])
+  end
+
+  def update_user
+    DatadogService.update_user(params[:id], params[:api_key], params[:app_key], params[:name], params[:email], params[:disabled])
+    redirect_to user_integrations_integrations_path(app_id: 1), notice: "User updated successfully!"
   end
 end
