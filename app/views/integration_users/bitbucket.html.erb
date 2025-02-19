@@ -6,16 +6,10 @@
 
 <div class="button-group">
   <%= link_to "Back", user_integrations_integrations_path(app_id: Integration.find(params[:integration_id]).app_id), class: "btn btn-secondary" %>
-  <% if Integration.find(params[:integration_id]).app_id == 1 %>
-    <%= button_to "Refresh", datadog_refresh_integration_path(params[:integration_id]), method: :post, class: "btn btn-primary" %>
-  <% elsif Integration.find(params[:integration_id]).app_id == 2 %>
-    <%= button_to "Refresh", bitbucket_refresh_integration_path(params[:integration_id]), method: :post, class: "btn btn-primary" %>
-  <% end %>
+  <% app_name = App.find(Integration.find(params[:integration_id]).app_id).name.downcase %>
+  <%= button_to "Refresh", send("#{app_name}_refresh_integration_path", params[:integration_id] ), method: :post, class: "btn btn-primary" %>
   <button class="btn-reload btn-info" onclick="location.reload();">Reload</button>
 </div>
-
-<%#= debug @integration_users %>
-
 <% if @integration_users.present? %>
   <p>Total users within this workspace: <%= @integration_users.count %></p>
   <table>
@@ -25,15 +19,16 @@
     <% end %>
     </thead>
 
-    <tbody>
-    <% @integration_users.each do |integration_user| %>
-      <tr>
-        <% integration_user.integration_info.each do |key, value| %>
-          <td><%= value %></td>
-        <% end %>
-      </tr>
-    <% end %>
-    </tbody>
+    <turbo-frame id="integration_users_frame">
+      <tbody>
+      <% @integration_users.each do |integration_user| %>
+        <tr>
+          <% integration_user.integration_info.each do |key, value| %>
+            <td><%= value %></td>
+          <% end %>
+      <% end %>
+      </tbody>
+    </turbo-frame>
   </table>
 <% else %>
   <p>There is no user in this workspace, or it is currently being updated. Please reload to get the latest changes.</p>
