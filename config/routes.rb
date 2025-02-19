@@ -18,8 +18,10 @@ Rails.application.routes.draw do
   # Datadog
   get "datadog/new", to: "datadog#new"
   post "datadog/create", to: "datadog#create"
-  post "datadog/disable", to: "datadog#disable_user"
+  post "datadog/disable", to: "datadog#disable_user", as: :datadog_disable_user
   post "datadog/:id/refresh", to: "datadog#refresh", as: :datadog_refresh_integration
+  patch "datadog/update", to: "datadog#update_user", as: :datadog_update_user
+  post "datadog/update/:id", to: "datadog#edit_user", as: :edit_datadog_user
   # Bitbucket
   get "bitbucket/new", to: "bitbucket#new"
   post "bitbucket/create", to: "bitbucket#create"

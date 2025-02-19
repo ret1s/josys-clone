@@ -1,4 +1,5 @@
 class IntegrationUsersController < ApplicationController
+  include EncryptionHelper
   before_action :authenticate_user!
   before_action :set_integration_user, only: %i[ show edit update destroy ]
 
