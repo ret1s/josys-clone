@@ -26,26 +26,28 @@
     <% end %>
     </thead>
 
-    <tbody>
-    <% @integration_users.each do |integration_user| %>
-      <tr>
-        <% integration_user.integration_info.each do |key, value| %>
-          <td><%= value %></td>
-        <% end %>
-        <% if Integration.find(params[:integration_id]).app_id == 1 %>
-          <% integration = Integration.find(params[:integration_id]) %>
-          <% api_key = decrypt(integration.credentials["api_key"]) %>
-          <% app_key = decrypt(integration.credentials["app_key"]) %>
-          <td>
-            <%= button_to "Disable", datadog_disable_user_path(id: integration_user.integration_info["id"], api_key: api_key, app_key: app_key), method: :post, class: "btn btn-danger", data: { confirm: "Are you sure?" } %>
-          </td>
-          <td>
-            <%= button_to "Edit", edit_datadog_user_path(id: integration_user.id, api_key: api_key, app_key: app_key), method: :post, class: "btn btn-primary" %>
-          </td>
-        <% end %>
-      </tr>
-    <% end %>
-    </tbody>
+    <turbo-frame id="integration_users_frame">
+      <tbody>
+      <% @integration_users.each do |integration_user| %>
+        <tr>
+          <% integration_user.integration_info.each do |key, value| %>
+            <td><%= value %></td>
+          <% end %>
+          <% if Integration.find(params[:integration_id]).app_id == 1 %>
+            <% integration = Integration.find(params[:integration_id]) %>
+            <% api_key = decrypt(integration.credentials["api_key"]) %>
+            <% app_key = decrypt(integration.credentials["app_key"]) %>
+            <td>
+              <%= button_to "Disable", datadog_disable_user_path(id: integration_user.integration_info["id"], api_key: api_key, app_key: app_key), method: :post, class: "btn btn-danger", data: { confirm: "Are you sure?" } %>
+            </td>
+            <td>
+              <%= button_to "Edit", edit_integration_account_path(id: integration_user.id, integration_id: params[:integration_id]), method: :get, class: "btn btn-primary" %>
+            </td>
+          <% end %>
+        </tr>
+      <% end %>
+      </tbody>
+    </turbo-frame>
   </table>
 <% else %>
   <p>There is no user in this workspace, or it is currently being updated. Please reload to get the latest changes.</p>

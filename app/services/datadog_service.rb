@@ -7,6 +7,7 @@ require "logger"
 class DatadogService
   API_URL_V1 = "https://api.datadoghq.com/api/v1"
   API_URL_V2 = "https://api.datadoghq.com/api/v2"
+  LOGGER = Logger.new(STDOUT)
 
   def self.get_workspace_id(api_key, app_key)
     uri = URI(API_URL_V1 + "/org")
@@ -55,6 +56,7 @@ class DatadogService
   end
 
   def self.update_user(user_id, api_key, app_key, name, email, disabled)
+    debugger
     uri = URI(API_URL_V2 + "/users/#{user_id}")
     req = Net::HTTP::Patch.new(uri)
     req["DD-API-KEY"] = api_key
@@ -76,6 +78,8 @@ class DatadogService
     res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true) do |http|
       http.request(req)
     end
+
+    LOGGER.info("Response: #{res.code} - #{res.body}")
 
     if res.is_a?(Net::HTTPSuccess)
       JSON.parse(res.body)
