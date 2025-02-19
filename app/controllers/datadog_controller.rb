@@ -46,7 +46,8 @@ class DatadogController < ApplicationController
   end
 
   def disable_user
-    DatadogService.disable_user(params[:id], params[:api_key], params[:app_key])
+    credential = Integration.find(params[:integration_id]).credentials
+    DatadogService.disable_user(params[:id], decrypt(credential["api_key"]), decrypt(credential["app_key"]))
     # redirect_to user_integrations_integrations_path(app_id: App.find_by(name: "Datadog").id), notice: "Disabled successfully! You have to refresh to see the changes."
   end
 

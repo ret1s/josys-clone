@@ -10,6 +10,8 @@ class IntegrationUsersController < ApplicationController
     else
       @integration_users = IntegrationUser.all
     end
+    app_name = App.find(Integration.find(params[:integration_id]).app_id).name.downcase
+    render "integration_users/#{app_name}"
   end
 
   # GET /integration_users/1 or /integration_users/1.json
