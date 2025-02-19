@@ -6,11 +6,8 @@
 
 <div class="button-group">
   <%= link_to "Back", user_integrations_integrations_path(app_id: Integration.find(params[:integration_id]).app_id), class: "btn btn-secondary" %>
-  <% if Integration.find(params[:integration_id]).app_id == 1 %>
-    <%= button_to "Refresh", datadog_refresh_integration_path(params[:integration_id]), method: :post, class: "btn btn-primary" %>
-  <% elsif Integration.find(params[:integration_id]).app_id == 2 %>
-    <%= button_to "Refresh", bitbucket_refresh_integration_path(params[:integration_id]), method: :post, class: "btn btn-primary" %>
-  <% end %>
+  <% app_name = App.find(Integration.find(params[:integration_id]).app_id).name.downcase %>
+  <%= button_to "Refresh", send("#{app_name}_refresh_integration_path", params[:integration_id] ), method: :post, class: "btn btn-primary" %>
   <button class="btn-reload btn-info" onclick="location.reload();">Reload</button>
 </div>
 <% if @integration_users.present? %>
@@ -20,7 +17,7 @@
     <% @integration_users.first.integration_info.keys.each do |key| %>
       <th><%= key %></th>
     <% end %>
-    <% if Integration.find(params[:integration_id]).app_id == 1 %>
+    <% if Integration.find(params[:integration_id]).app_id == App.find_by(name: "Datadog").id %>
       <th>Disable</th>
       <th>Edit</th>
     <% end %>
@@ -33,7 +30,7 @@
           <% integration_user.integration_info.each do |key, value| %>
             <td><%= value %></td>
           <% end %>
-          <% if Integration.find(params[:integration_id]).app_id == 1 %>
+          <% if Integration.find(params[:integration_id]).app_id == App.find_by(name: "Datadog").id %>
             <% integration = Integration.find(params[:integration_id]) %>
             <% api_key = decrypt(integration.credentials["api_key"]) %>
             <% app_key = decrypt(integration.credentials["app_key"]) %>

@@ -31,11 +31,7 @@
       <td><%= app.integration_type %></td>
       <td class="view-column"><%= link_to "View", user_integrations_integrations_path(app_id: app.id), class: "view-button no-underline", id: "view-app-catalog" %></td>
       <td class="integrate-column">
-        <% if app.id == 1 %>
-          <%= link_to "Integrate", datadog_new_path, class: "integrate-button no-underline", id: "create-app-catalog" %>
-        <% elsif app.id == 2 %>
-          <%= link_to "Integrate", bitbucket_new_path, class: "integrate-button no-underline", id: "create-app-catalog" %>
-        <% end %>
+        <%= link_to "Integrate", send("#{app.name.downcase}_new_path", ), class: "integrate-button no-underline", id: "create-app-catalog" %>
       </td>
     </tr>
   <% end %>
