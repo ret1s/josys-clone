@@ -2,6 +2,7 @@ class AppsController < ApplicationController
   before_action :authenticate_user!
   before_action :set_app, only: %i[ show edit update destroy ]
 
+  # GET /apps or /apps.json
   def index
     if params[:search].present?
       @apps = App.where("name LIKE ? OR integration_type LIKE ?", "%#{params[:search]}%", "%#{params[:search]}%")
@@ -10,16 +11,20 @@ class AppsController < ApplicationController
     end
   end
 
+  # GET /apps/1 or /apps/1.json
   def show
   end
 
+  # GET /apps/new
   def new
     @app = App.new
   end
 
+  # GET /apps/1/edit
   def edit
   end
 
+  # POST /apps or /apps.json
   def create
     @app = App.new(app_params)
 

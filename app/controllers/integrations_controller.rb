@@ -1,10 +1,41 @@
 class IntegrationsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_integration, only: %i[ edit update destroy ]
+  before_action :set_integration, only: %i[ show edit update destroy ]
 
+  # GET /integrations or /integrations.json
+  def index
+    @integrations = Integration.all
+  end
+
+  # GET /integrations/1 or /integrations/1.json
+  def show
+  end
+
+  # GET /integrations/new
+  def new
+    @integration = Integration.new
+  end
+
+  # GET /integrations/1/edit
   def edit
   end
 
+  # POST /integrations or /integrations.json
+  def create
+    @integration = Integration.new(integration_params)
+
+    respond_to do |format|
+      if @integration.save
+        format.html { redirect_to @integration, notice: "Integration was successfully created." }
+        format.json { render :show, status: :created, location: @integration }
+      else
+        format.html { render :new, status: :unprocessable_entity }
+        format.json { render json: @integration.errors, status: :unprocessable_entity }
+      end
+    end
+  end
+
+  # PATCH/PUT /integrations/1 or /integrations/1.json
   def update
     respond_to do |format|
       if @integration.update(integration_params)
@@ -17,6 +48,7 @@ class IntegrationsController < ApplicationController
     end
   end
 
+  # DELETE /integrations/1 or /integrations/1.json
   def destroy
     @integration.destroy!
 
@@ -26,6 +58,7 @@ class IntegrationsController < ApplicationController
     end
   end
 
+  # GET /integrations/user_integrations
   def user_integrations
     @integrations = Integration.where(provisioner_id: current_user.id, app_id: params[:app_id])
   end

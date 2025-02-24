@@ -7,7 +7,7 @@
 <div class="button-group">
   <%= link_to "Back", user_integrations_integrations_path(app_id: Integration.find(params[:integration_id]).app_id), class: "btn btn-secondary" %>
   <% app_name = App.find(Integration.find(params[:integration_id]).app_id).name.downcase %>
-  <%= button_to "Refresh", send("refresh_integration_#{app_name}_account_path", params[:integration_id]), method: :post, class: "btn btn-primary" %>
+  <%= button_to "Refresh", send("#{app_name}_refresh_integration_path", params[:integration_id] ), method: :post, class: "btn btn-primary" %>
   <button class="btn-reload btn-info" onclick="location.reload();">Reload</button>
 </div>
 <% if @integration_users.present? %>

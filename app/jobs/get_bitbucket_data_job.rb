@@ -10,6 +10,7 @@ class GetBitbucketDataJob < ApplicationJob
                               integration_info: {
                                 id: user["user"]["account_id"],
                                 name: user["user"]["display_name"],
+                                nickname: user["user"]["nickname"],
                                 type: user["user"]["type"]
                               }
       )

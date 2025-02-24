@@ -1,5 +1,4 @@
 class RefreshDatadogDataAllJob < ApplicationJob
-  include EncryptionHelper
   queue_as :default
 
   def perform(*args)
