@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_02_24_071405) do
+ActiveRecord::Schema[8.0].define(version: 2025_02_24_074349) do
   create_table "apps", force: :cascade do |t|
     t.string "name", null: false
     t.string "integration_type", null: false
@@ -23,7 +23,9 @@ ActiveRecord::Schema[8.0].define(version: 2025_02_24_071405) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "integration_id"
+    t.integer "matching_user_id"
     t.index ["integration_id"], name: "index_integration_users_on_integration_id"
+    t.index ["matching_user_id"], name: "index_integration_users_on_matching_user_id"
   end
 
   create_table "integrations", force: :cascade do |t|
@@ -61,6 +63,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_02_24_071405) do
   end
 
   add_foreign_key "integration_users", "integrations"
+  add_foreign_key "integration_users", "users", column: "matching_user_id"
   add_foreign_key "integrations", "apps"
   add_foreign_key "integrations", "users", column: "provisioner_id"
   add_foreign_key "users", "organizations"
