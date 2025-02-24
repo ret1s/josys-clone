@@ -7,19 +7,20 @@ class GetDatadogDataJob < ApplicationJob
     roles = response["included"].select { |item| item["type"] == "roles" }.map { |role| [ role["id"], role["attributes"]["name"] ] }.to_h
 
     users.map do |user|
-      IntegrationUser.create!(integration_id: integration_id,
-                              integration_info: {
-                                id: user["id"],
-                                name: user["attributes"]["name"],
-                                email: user["attributes"]["email"],
-                                status: user["attributes"]["status"],
-                                service_account: user["attributes"]["service_account"],
-                                verified: user["attributes"]["verified"],
-                                mfa_enabled: user["attributes"]["mfa_enabled"],
-                                disabled: user["attributes"]["disabled"],
-                                roles: user["relationships"]["roles"]["data"].map { |role| roles[role["id"]] }
-                              }
+      integration_user = IntegrationUser.create!(integration_id: integration_id,
+                                                 integration_info: {
+                                                   id: user["id"],
+                                                   name: user["attributes"]["name"],
+                                                   email: user["attributes"]["email"],
+                                                   status: user["attributes"]["status"],
+                                                   service_account: user["attributes"]["service_account"],
+                                                   verified: user["attributes"]["verified"],
+                                                   mfa_enabled: user["attributes"]["mfa_enabled"],
+                                                   disabled: user["attributes"]["disabled"],
+                                                   roles: user["relationships"]["roles"]["data"].map { |role| roles[role["id"]] }
+                                                 },
+                                                 matching_user_id: User.find_by(email: user["attributes"]["email"])&.id
       )
+      end
     end
   end
-end
