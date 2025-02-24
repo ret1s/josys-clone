@@ -1,4 +1,5 @@
 class RefreshBitbucketDataAllJob < ApplicationJob
+  include EncryptionHelper
   queue_as :default
 
   def perform(*args)

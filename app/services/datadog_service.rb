@@ -48,15 +48,15 @@ class DatadogService
     res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true) do |http|
       http.request(req)
     end
-    # if res.is_a?(Net::HTTPSuccess)
-    #   JSON.parse(res.body)
-    # else
-    #   puts("Error: #{res.code} - #{res.body}")
-    # end
+    if res.is_a?(Net::HTTPSuccess)
+      JSON.parse(res.body)
+    else
+      puts("Error: #{res.code} - #{res.body}")
+    end
   end
 
   def self.update_user(user_id, api_key, app_key, name, email, disabled)
-    debugger
+    # debugger
     uri = URI(API_URL_V2 + "/users/#{user_id}")
     req = Net::HTTP::Patch.new(uri)
     req["DD-API-KEY"] = api_key

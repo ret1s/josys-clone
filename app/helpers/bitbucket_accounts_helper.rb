@@ -1,0 +1,2 @@
+module BitbucketAccountsHelper
+end
