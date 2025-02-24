@@ -2,17 +2,20 @@ Rails.application.routes.draw do
   resources :integration_users, only: [:index]
   resources :apps
   resources :integrations, only: [:edit, :update, :destroy] do
-    resources :datadog_accounts, only: [:update, :edit]
+    resources :datadog_accounts, only: [:update, :edit] do
+      collection do
+        post "refresh", to: "datadog_accounts#refresh", as: "refresh"
+        post "disable", to: "datadog_accounts#disable", as: "disable"
+      end
+    end
     collection do
       get "user_integrations"
     end
   end
 
   resources :datadog_accounts, only: [:new, :create]
-  post "integrations/:integration_id/datadog_accounts/refresh", to: "datadog_accounts#refresh", as: "refresh_integration_datadog_account"
-  post "integrations/:integration_id/datadog_accounts/disable", to: "datadog_accounts#disable", as: "disable_user_integration_datadog_account"
   resources :bitbucket_accounts, only: [:new, :create]
-  post "integrations/:integration_id/bitbucket_accounts/refresh", to: "bitbucket_accounts#refresh", as: "refresh_integration_bitbucket_account"
+  post "integrations/:integration_id/bitbucket_accounts/refresh", to: "bitbucket_accounts#refresh", as: "refresh_integration_bitbucket_accounts"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
