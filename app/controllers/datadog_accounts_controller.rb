@@ -1,5 +1,7 @@
 class DatadogAccountsController < ApplicationController
   include EncryptionHelper
+  before_action :authenticate_user!
+  before_action :authenticate_admin!
 
   def new
     @integration = Integration.new

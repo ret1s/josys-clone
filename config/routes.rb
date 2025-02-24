@@ -32,4 +32,5 @@ Rails.application.routes.draw do
     root to: "devise/sessions#new"
     get "/users/sign_out" => "devise/sessions#destroy", as: :custom_destroy_user_session
   end
+  get 'not_authorized', to: 'application#not_authorized'
 end

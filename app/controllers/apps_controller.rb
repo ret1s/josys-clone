@@ -1,5 +1,6 @@
 class AppsController < ApplicationController
   before_action :authenticate_user!
+  before_action :authenticate_admin!
   before_action :set_app, only: %i[ show edit update destroy ]
 
   def index
