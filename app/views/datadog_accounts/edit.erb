@@ -3,7 +3,7 @@
     <p class="notice"><%= notice %></p>
   <% end %>
   <h2>Edit Datadog User</h2>
-  <%= form_with url: integration_account_path, method: :patch, local: true do |form| %>
+  <%= form_with url: integration_datadog_account_path, method: :patch, local: true do |form| %>
     <%= hidden_field_tag :id, @integration_user.integration_info["id"] %>
     <%= hidden_field_tag :api_key, params[:api_key] %>
     <%= hidden_field_tag :app_key, params[:app_key] %>

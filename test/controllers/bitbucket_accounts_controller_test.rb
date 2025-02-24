@@ -1,6 +1,6 @@
 require "test_helper"
 
-class BitbucketControllerTest < ActionDispatch::IntegrationTest
+class BitbucketAccountsControllerTest < ActionDispatch::IntegrationTest
   # test "the truth" do
   #   assert true
   # end
