@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  resources :users, only: [:index]
   resources :integration_users, only: [:index]
   resources :apps
   resources :integrations, only: [:edit, :update, :destroy] do

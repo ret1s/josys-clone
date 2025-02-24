@@ -1,0 +1,7 @@
+<% @users.each do |user| %>
+  <div class="user">
+    <p><strong>Email:</strong> <%= user.email %></p>
+    <p><strong>Admin:</strong> <%= user.is_admin? ? "Yes" : "No" %></p>
+    <p><strong>Organization:</strong> <%= user.organization.name %></p>
+  </div>
+<% end %>

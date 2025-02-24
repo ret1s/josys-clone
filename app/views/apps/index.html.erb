@@ -39,3 +39,5 @@
 </table>
 
 <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "button logout-button", form: { class: "logout-button-form" } %>
+
+<%= link_to "Manage Users", users_path, class: "button manage-users-button" %>
