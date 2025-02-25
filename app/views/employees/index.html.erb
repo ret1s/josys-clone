@@ -1,0 +1,7 @@
+<% @employees.each do |employee| %>
+  <div class="employee">
+    <p><strong>Email:</strong> <%= employee.email %></p>
+    <p><strong>Associate User ID:</strong> <%= employee.user_id %></p>
+    <p><%= link_to 'Integration Accounts', integration_accounts_employees_path(id: employee.id) %></p>
+  </div>
+<% end %>

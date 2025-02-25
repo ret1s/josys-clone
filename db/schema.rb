@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_01_22_082018) do
+ActiveRecord::Schema[8.0].define(version: 2025_02_25_081913) do
   create_table "apps", force: :cascade do |t|
     t.string "name", null: false
     t.string "integration_type", null: false
@@ -18,11 +18,23 @@ ActiveRecord::Schema[8.0].define(version: 2025_01_22_082018) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "employees", force: :cascade do |t|
+    t.string "email", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "organization_id", null: false
+    t.integer "user_id"
+    t.index ["organization_id"], name: "index_employees_on_organization_id"
+    t.index ["user_id"], name: "index_employees_on_user_id"
+  end
+
   create_table "integration_users", force: :cascade do |t|
     t.json "integration_info"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "integration_id"
+    t.integer "employee_id"
+    t.index ["employee_id"], name: "index_integration_users_on_employee_id"
     t.index ["integration_id"], name: "index_integration_users_on_integration_id"
   end
 
@@ -40,6 +52,13 @@ ActiveRecord::Schema[8.0].define(version: 2025_01_22_082018) do
     t.index ["provisioner_id"], name: "index_integrations_on_provisioner_id"
   end
 
+  create_table "organizations", force: :cascade do |t|
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_organizations_on_name", unique: true
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", null: false
     t.datetime "created_at", null: false
@@ -48,10 +67,16 @@ ActiveRecord::Schema[8.0].define(version: 2025_01_22_082018) do
     t.string "reset_password_token"
     t.datetime "reset_password_sent_at"
     t.datetime "remember_created_at"
+    t.integer "organization_id"
     t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["organization_id"], name: "index_users_on_organization_id"
   end
 
+  add_foreign_key "employees", "organizations"
+  add_foreign_key "employees", "users"
+  add_foreign_key "integration_users", "employees"
   add_foreign_key "integration_users", "integrations"
   add_foreign_key "integrations", "apps"
   add_foreign_key "integrations", "users", column: "provisioner_id"
+  add_foreign_key "users", "organizations"
 end

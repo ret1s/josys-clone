@@ -22,6 +22,11 @@
         <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
       </div>
 
+      <div class="field">
+        <%= f.label :organization_id, "Organization" %><br />
+        <%= f.collection_select :organization_id, Organization.all, :id, :name, prompt: "Select Organization" %>
+      </div>
+
       <div class="actions">
         <%= link_to "Back To Login", new_user_session_path, class: "btn btn-secondary" %>
         <%= f.submit "Sign up", class: "btn btn-secondary" %>

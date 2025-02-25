@@ -1,6 +1,5 @@
-class DatadogController < ApplicationController
+class DatadogIntegrationsController < ApplicationController
   include EncryptionHelper
-  # before_action :authenticate_user!, only: [ :disable_user, :new, :create, :edit_user, :update_user ]
 
   def new
     @integration = Integration.new
@@ -11,7 +10,7 @@ class DatadogController < ApplicationController
       workspace_id = DatadogService.get_workspace_id(params[:integration][:api_key], params[:integration][:app_key])
     rescue StandardError
       flash[:notice] = "Invalid credentials"
-      redirect_to datadog_new_path
+      redirect_to new_datadog_integration_path
       return
     end
 
@@ -26,9 +25,8 @@ class DatadogController < ApplicationController
                                         },
                                         workspace_id: workspace_id
       )
-    rescue StandardError
-      flash[:notice] = "Integration already exists"
-      redirect_to datadog_new_path
+    rescue StandardError => e
+      redirect_to new_datadog_integration_path, notice: "Integration creation failed: #{e.message}"
       return
     end
 
@@ -37,18 +35,6 @@ class DatadogController < ApplicationController
     redirect_to user_integrations_integrations_path(app_id: integration.app_id), notice: "Integrated successfully!"
   rescue StandardError => e
     flash[:notice] = "Internal Server Error"
-    redirect_to datadog_new_path
+    redirect_to new_datadog_integration_path
   end
-
-  def refresh
-    RefreshDatadogDataJob.perform_later(params[:id])
-    # redirect_to user_integrations_integrations_path(app_id: App.find_by(name: "Datadog").id), notice: "Refresh successfully triggered! Reload to see the changes."
-  end
-
-  def disable_user
-    credential = Integration.find(params[:integration_id]).credentials
-    DatadogService.disable_user(params[:id], decrypt(credential["api_key"]), decrypt(credential["app_key"]))
-    # redirect_to user_integrations_integrations_path(app_id: App.find_by(name: "Datadog").id), notice: "Disabled successfully! You have to refresh to see the changes."
-  end
-
 end

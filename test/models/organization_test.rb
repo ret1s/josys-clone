@@ -1,6 +1,6 @@
 require "test_helper"
 
-class DatadogControllerTest < ActionDispatch::IntegrationTest
+class OrganizationTest < ActiveSupport::TestCase
   # test "the truth" do
   #   assert true
   # end

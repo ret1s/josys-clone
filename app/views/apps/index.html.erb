@@ -31,7 +31,7 @@
       <td><%= app.integration_type %></td>
       <td class="view-column"><%= link_to "View", user_integrations_integrations_path(app_id: app.id), class: "view-button no-underline", id: "view-app-catalog" %></td>
       <td class="integrate-column">
-        <%= link_to "Integrate", send("#{app.name.downcase}_new_path", ), class: "integrate-button no-underline", id: "create-app-catalog" %>
+        <%= link_to "Integrate", send("new_#{app.name.downcase}_integration_path"), class: "integrate-button no-underline", id: "create-app-catalog" %>
       </td>
     </tr>
   <% end %>
@@ -39,3 +39,6 @@
 </table>
 
 <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "button logout-button", form: { class: "logout-button-form" } %>
+<%= link_to "New Employee", new_employee_path, class: "button new-employee-button" %>
+<%#= link_to "Manage Users", users_path, class: "button manage-users-button" %>
+<%= link_to "Manage Employees", employees_path, class: "button manage-employees-button" %>

@@ -3,7 +3,7 @@
     <p class="notice"><%= notice %></p>
   <% end %>
   <h2>Bitbucket Integration</h2>
-  <%= form_with model: @integration, url: bitbucket_create_path, method: :post, local: true do |form| %>
+  <%= form_with model: @integration, url: bitbucket_integrations_path, method: :post, local: true do |form| %>
     <div class="form-group">
       <%= form.label :access_token, "Access Token" %>
       <%= form.text_field :access_token %>
