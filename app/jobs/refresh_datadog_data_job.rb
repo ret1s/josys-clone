@@ -27,7 +27,7 @@ class RefreshDatadogDataJob < ApplicationJob
                                   disabled: user["attributes"]["disabled"],
                                   roles: user["relationships"]["roles"]["data"].map { |role| roles[role["id"]] }
                                 },
-                                matching_user_id: User.find_by(email: user["attributes"]["email"])&.id
+                                matching_user_id: Employee.find_by(email: user["attributes"]["email"])&.id
         )
       rescue StandardError => e
         puts("Error: #{e.message}")
