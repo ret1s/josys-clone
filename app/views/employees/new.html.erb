@@ -1,0 +1,22 @@
+<div class="datadog-form-container">
+  <% if notice %>
+    <p class="notice"><%= notice %></p>
+  <% end %>
+  <h2>New Employee</h2>
+  <%= form_with model: @employee, url: employees_path, method: :post, local: true do |form| %>
+    <%= form.hidden_field :organization_id, value: current_user.organization_id %>
+    <div class="form-group">
+      <%= form.label :email, "Email" %>
+      <%= form.text_field :email %>
+    </div>
+    <div class="field">
+      <%= form.label :user_id, "User" %><br />
+      <%= form.collection_select :user_id, User.all, :id, :email, prompt: "Select User" %>
+    </div>
+
+    <div class="actions">
+      <%= link_to "Back", apps_path, class: "btn btn-secondary" %>
+      <%= form.submit "Submit", class: "btn btn-secondary" %>
+    </div>
+  <% end %>
+</div>

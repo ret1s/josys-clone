@@ -4,6 +4,7 @@ Rails.application.routes.draw do
       get "integration_accounts"
     end
   end
+  resources :employees, only: [:index, :new, :create]
   resources :integration_users, only: [:index]
   resources :apps
   resources :integrations, only: [:edit, :update, :destroy] do

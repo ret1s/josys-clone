@@ -66,3 +66,5 @@ group :test do
   gem "selenium-webdriver"
   # gem "rspec"
 end
+
+gem "byebug", group: [:development, :test]

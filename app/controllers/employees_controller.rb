@@ -1,0 +1,31 @@
+class EmployeesController < ApplicationController
+  def index
+    @employees = Employee.where(organization_id: current_user.organization_id)
+  end
+
+  def new
+    @employee = Employee.new
+  end
+
+  def create
+    @employee = Employee.new(employee_params)
+    if params[:employee][:user_id].present?
+      if params[:employee][:email] != User.find(params[:employee][:user_id]).email
+        @employee.errors.add(:user_id, "does not match email")
+        redirect_to apps_path, notice: "User ID does not match email"
+        return
+      end
+    end
+    if @employee.save
+      redirect_to apps_path, notice: "Employee created successfully"
+    else
+      redirect_to apps_path, notice: "Employee could not be created"
+    end
+  end
+
+  private
+
+  def employee_params
+    params.require(:employee).permit(:email, :organization_id, :user_id)
+  end
+end
