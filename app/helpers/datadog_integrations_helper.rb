@@ -1,0 +1,2 @@
+module DatadogIntegrationsHelper
+end

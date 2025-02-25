@@ -1,4 +1,4 @@
 class Organization < ApplicationRecord
-  has_many :users, foreign_key: :organization_id, dependent: :destroy
+  has_many :users, dependent: :destroy
   validates :name, presence: true
 end

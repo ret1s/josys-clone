@@ -1,0 +1,2 @@
+module BitbucketIntegrationsHelper
+end

@@ -1,7 +1,4 @@
 class IntegrationUsersController < ApplicationController
-  before_action :authenticate_user!
-  before_action :authenticate_admin!
-
   def index
     if params[:integration_id]
       @integration_users = IntegrationUser.where(integration_id: params[:integration_id])

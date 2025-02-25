@@ -18,8 +18,8 @@ Rails.application.routes.draw do
     end
   end
 
-  resources :datadog_accounts, only: [:new, :create]
-  resources :bitbucket_accounts, only: [:new, :create]
+  resources :datadog_integrations, only: [:new, :create]
+  resources :bitbucket_integrations, only: [:new, :create]
   post "integrations/:integration_id/bitbucket_accounts/refresh", to: "bitbucket_accounts#refresh", as: "refresh_integration_bitbucket_accounts"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
@@ -37,5 +37,4 @@ Rails.application.routes.draw do
     root to: "devise/sessions#new"
     get "/users/sign_out" => "devise/sessions#destroy", as: :custom_destroy_user_session
   end
-  get 'not_authorized', to: 'application#not_authorized'
 end
