@@ -1,6 +1,5 @@
 class BitbucketIntegrationsController < ApplicationController
   include EncryptionHelper
-  before_action :authenticate_user!
 
   def new
     @integration = Integration.new

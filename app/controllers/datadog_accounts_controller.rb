@@ -1,6 +1,5 @@
 class DatadogAccountsController < ApplicationController
   include EncryptionHelper
-  before_action :authenticate_user!
 
   def edit
     @integration_user = IntegrationUser.find_by(id: params[:id])
