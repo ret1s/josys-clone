@@ -1,7 +1,0 @@
-<% @users.each do |user| %>
-  <div class="user">
-    <p><strong>Email:</strong> <%= user.email %></p>
-    <p><strong>Organization:</strong> <%= user.organization.name %></p>
-    <p><%= link_to 'Integration Accounts', integration_accounts_users_path(id: user.id) %></p>
-  </div>
-<% end %>

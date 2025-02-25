@@ -1,4 +1,6 @@
 class DatadogIntegrationsController < ApplicationController
+  include EncryptionHelper
+
   def new
     @integration = Integration.new
   end
@@ -23,9 +25,8 @@ class DatadogIntegrationsController < ApplicationController
                                         },
                                         workspace_id: workspace_id
       )
-    rescue StandardError
-      flash[:notice] = "Integration already exists"
-      redirect_to new_datadog_integration_path
+    rescue StandardError => e
+      redirect_to new_datadog_integration_path, notice: "Integration creation failed: #{e.message}"
       return
     end
 

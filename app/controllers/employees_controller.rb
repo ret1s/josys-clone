@@ -23,6 +23,10 @@ class EmployeesController < ApplicationController
     end
   end
 
+  def integration_accounts
+    @integration_user = IntegrationUser.where(employee_id: params[:id])
+  end
+
   private
 
   def employee_params

@@ -1,7 +1,7 @@
 <% @integration_user.each do |integration_user| %>
   <div class="integration-user">
     <p><strong>Integration ID:</strong> <%= integration_user.integration_id %></p>
-    <p><strong>User ID:</strong> <%= integration_user.matching_user_id %></p>
+    <p><strong>User ID:</strong> <%= integration_user.employee_id%></p>
     <p><strong>Integration Info:</strong> <%= integration_user.integration_info %></p>
   </div>
 <% end %>
