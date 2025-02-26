@@ -2,6 +2,11 @@
 
 <% content_for :title, "Apps" %>
 
+<div class="user-info">
+  <p><strong>Current User:</strong> <%= current_user.email %> - <strong>Organization:</strong> <%= Organization.find(current_user.organization_id).name %></p>
+  <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "button logout-button", form: { class: "logout-button-form" } %>
+</div>
+
 <h1 class="app-integrator-title">App Integrator Module</h1>
 
 <div>
@@ -13,6 +18,15 @@
     </div>
   <% end %>
 </div>
+
+<% if Employee.find_by(user_id: current_user.id) == nil %>
+  <div class="container">
+    <p class="not-associate-announce">This admin account is currently not linked to any employee profile. Please create an employee manually and link it to this admin account.</p>
+  </div>
+<% end %>
+
+<%= link_to "New Employee", new_employee_path, class: "integrate-button no-underline" %>
+<%= link_to "Manage Employees", employees_path, class: "view-button no-underline" %>
 
 <table>
   <thead>
@@ -37,8 +51,3 @@
   <% end %>
   </tbody>
 </table>
-
-<%= button_to "Logout", destroy_user_session_path, method: :delete, class: "button logout-button", form: { class: "logout-button-form" } %>
-<%= link_to "New Employee", new_employee_path, class: "button new-employee-button" %>
-<%#= link_to "Manage Users", users_path, class: "button manage-users-button" %>
-<%= link_to "Manage Employees", employees_path, class: "button manage-employees-button" %>
