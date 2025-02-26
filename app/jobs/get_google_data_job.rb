@@ -5,7 +5,6 @@ class GetGoogleDataJob < ApplicationJob
     response = GoogleService.get_all_users(access_token)
     users = response["users"]
 
-    # TODO: modify this later when being able to access this api
     emails = users.map { |user| user["primaryEmail"] }
     employees = Employee.where(email: emails).index_by(&:email)
 

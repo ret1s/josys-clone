@@ -19,3 +19,8 @@ development:
     class: RefreshBitbucketDataAllJob
     queue: default
     schedule: every day at 7am
+  refresh_google_data_all:
+    class: RefreshGoogleDataAl4lJob
+    queue: default
+    schedule: every day at 7am
+
