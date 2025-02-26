@@ -24,9 +24,8 @@ class GetDatadogDataJob < ApplicationJob
                              },
                              employee_id: employees[user["attributes"]["email"]]&.id
       )
-      puts(integration)
     rescue StandardError => e
       puts("Error: #{e.message}")
-      end
     end
   end
+end

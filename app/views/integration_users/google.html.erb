@@ -1,0 +1,35 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Integration users" %>
+
+<h1>Integration users</h1>
+
+<div class="button-group">
+  <%= link_to "Back", user_integrations_integrations_path(app_id: Integration.find(params[:integration_id]).app_id), class: "btn btn-secondary" %>
+  <% app_name = App.find(Integration.find(params[:integration_id]).app_id).name.downcase %>
+  <%= button_to "Refresh", send("refresh_integration_#{app_name}_accounts_path", params[:integration_id]), method: :post, class: "btn btn-primary" %>
+  <button class="btn-reload btn-info" onclick="location.reload();">Reload</button>
+</div>
+<% if @integration_users.present? %>
+  <p>Total users within this workspace: <%= @integration_users.count %></p>
+  <table>
+    <thead>
+    <% @integration_users.first.integration_info.keys.each do |key| %>
+      <th><%= key %></th>
+    <% end %>
+    </thead>
+
+    <turbo-frame id="integration_users_frame">
+      <tbody>
+      <% @integration_users.each do |integration_user| %>
+        <tr>
+          <% integration_user.integration_info.each do |key, value| %>
+            <td><%= value %></td>
+          <% end %>
+      <% end %>
+      </tbody>
+    </turbo-frame>
+  </table>
+<% else %>
+  <p>There is no user in this workspace, or it is currently being updated. Please reload to get the latest changes.</p>
+<% end %>
