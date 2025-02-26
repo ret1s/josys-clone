@@ -8,18 +8,21 @@ class EmployeesController < ApplicationController
   end
 
   def create
+    if Employee.find_by(email: params[:employee][:email]).present?
+      redirect_to apps_path, notice: "Employee already exists!"
+      return
+    end
     @employee = Employee.new(employee_params)
     if params[:employee][:user_id].present?
       if params[:employee][:email] != User.find(params[:employee][:user_id]).email
-        @employee.errors.add(:user_id, "does not match email")
-        redirect_to apps_path, notice: "User ID does not match email"
+        redirect_to apps_path, notice: "User ID does not match email!"
         return
       end
     end
     if @employee.save
-      redirect_to apps_path, notice: "Employee created successfully"
+      redirect_to apps_path, notice: "Employee created successfully!"
     else
-      redirect_to apps_path, notice: "Employee could not be created"
+      redirect_to apps_path, notice: "Employee could not be created!"
     end
   end
 

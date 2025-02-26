@@ -24,6 +24,30 @@ th.view-column, td.view-column, td.delete-column {
     text-align: center;
 }
 
+.user-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.not-associate-announce {
+    text-align: center;
+    border: 2px solid #ff4d4d; /* Red border */
+    background-color: #ffcccc; /* Light pink background */
+    padding: 10px;
+    display: inline-block;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 10px;
+    color: #b30000; /* Dark red text color */
+    font-weight: bold; /* Bold text */
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+}
+
 .button-group {
     display: flex;
     gap: 10px; /* Adjust the gap as needed */
