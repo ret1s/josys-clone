@@ -20,7 +20,7 @@ development:
     queue: default
     schedule: every day at 7am
   refresh_google_data_all:
-    class: RefreshGoogleDataAl4lJob
+    class: RefreshGoogleDataAllJob
     queue: default
     schedule: every day at 7am
 
