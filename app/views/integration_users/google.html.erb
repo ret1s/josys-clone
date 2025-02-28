@@ -4,8 +4,8 @@
 
 <h1>Integration users</h1>
 
-<% require "json" %>
-<% access_token = JSON.parse(Integration.find(params[:integration_id]).credentials).first["access_token"] %>
+<% credentials_array = Integration.find(params[:integration_id]).credentials %>
+<% access_token = credentials_array.first["access_token"] %>
 <% user_keys = @integration_users.each_with_object({}) do |integration_user, hash| %>
   <% hash[integration_user] = integration_user.integration_info["email"] %>
 <% end %>
