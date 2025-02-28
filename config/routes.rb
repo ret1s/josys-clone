@@ -17,6 +17,7 @@ Rails.application.routes.draw do
       collection do
         post "make_admin", to: "google_accounts#make_admin", as: "make_admin"
         post "refresh", to: "google_accounts#refresh", as: "refresh"
+        post "view_app_usage", to: "google_accounts#view_app_usage", as: "view_app_usage"
       end
     end
     collection do

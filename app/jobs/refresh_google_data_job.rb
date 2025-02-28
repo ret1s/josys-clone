@@ -8,7 +8,7 @@ class RefreshGoogleDataJob < ApplicationJob
     access_token = JSON.parse(integration.credentials).first["access_token"]
     begin
       integration_users.destroy_all
-      response = GoogleService.get_all_users(access_token)
+      response = GoogleService.get_all_users(access_token, integration_id)
       users = response["users"]
 
       emails = users.map { |user| user["primaryEmail"] }

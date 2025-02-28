@@ -2,7 +2,7 @@ class GetGoogleDataJob < ApplicationJob
   queue_as :default
 
   def perform(access_token, integration_id)
-    response = GoogleService.get_all_users(access_token)
+    response = GoogleService.get_all_users(access_token, integration_id)
     users = response["users"]
 
     emails = users.map { |user| user["primaryEmail"] }

@@ -1,0 +1,23 @@
+<% if @app_usage.present? %>
+  <h2>App Usage</h2>
+  <table>
+    <thead>
+    <tr>
+      <th>App Name</th>
+      <th>Login Time</th>
+      <th>IP Address</th>
+    </tr>
+    </thead>
+    <tbody>
+    <% @app_usage["items"].each do |item| %>
+      <tr>
+        <td><%= item["events"].first["parameters"].find { |param| param["name"] == "app_name" }["value"] %></td>
+        <td><%= item["id"]["time"] %></td>
+        <td><%= item["ipAddress"] %></td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No app usage data available.</p>
+<% end %>

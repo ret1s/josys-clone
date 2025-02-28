@@ -53,6 +53,8 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+  gem "rspec-rails"
+  gem "vcr"
 end
 
 group :development do
@@ -64,7 +66,6 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
-  # gem "rspec"
 end
 
 gem "byebug", group: [:development, :test]
@@ -72,3 +73,5 @@ gem "byebug", group: [:development, :test]
 gem "google-api-client", require: "google/apis/admin_directory_v1"
 gem "googleauth", require: "googleauth/stores/redis_token_store"
 gem "redis"
+
+gem "rdoc", "~> 6.12.0"

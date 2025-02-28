@@ -4,6 +4,11 @@
 
 <h1>Integration users</h1>
 
+<% require "json" %>
+<% access_token = JSON.parse(Integration.find(params[:integration_id]).credentials).first["access_token"] %>
+<% user_keys = @integration_users.each_with_object({}) do |integration_user, hash| %>
+  <% hash[integration_user] = integration_user.integration_info["email"] %>
+<% end %>
 <div class="button-group">
   <%= link_to "Back", user_integrations_integrations_path(app_id: Integration.find(params[:integration_id]).app_id), class: "btn btn-secondary" %>
   <% app_name = App.find(Integration.find(params[:integration_id]).app_id).name.downcase %>
@@ -17,6 +22,7 @@
     <% @integration_users.first.integration_info.keys.each do |key| %>
       <th><%= key %></th>
     <% end %>
+      <th>app usage</th>
     </thead>
 
     <turbo-frame id="integration_users_frame">
@@ -26,6 +32,10 @@
           <% integration_user.integration_info.each do |key, value| %>
             <td><%= value %></td>
           <% end %>
+            <td>
+              <%= button_to "View", view_app_usage_integration_google_accounts_path(access_token: access_token, user_key: user_keys[integration_user], integration_id: params[:integration_id]), data: { turbo: false }, class: "btn btn-primary" %>
+            </td>
+        </tr>
       <% end %>
       </tbody>
     </turbo-frame>

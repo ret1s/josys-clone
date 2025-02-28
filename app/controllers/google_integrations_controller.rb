@@ -13,7 +13,10 @@ class GoogleIntegrationsController < ApplicationController
     authorizer = build_authorizer
     auth_uri = authorizer.get_authorization_url(request: request)
     session[:integration_label] = params[:integration][:label]
-    redirect_to auth_uri, allow_other_host: true
+
+    respond_to do |format|
+      format.html { redirect_to auth_uri, allow_other_host: true }
+    end
   end
 
   def oauth2callback
@@ -42,14 +45,14 @@ class GoogleIntegrationsController < ApplicationController
 
     redirect_to user_integrations_integrations_path(app_id: App.find_by(name: "Google").id)
   rescue StandardError => e
-    redirect_to new_google_integration_path, notice: "Internal Server Error"
+    redirect_to new_google_integration_path, notice: "Internal Server Error: #{e.message}"
   end
 
   private
 
   def build_authorizer
     client_id = Google::Auth::ClientId.from_file("config/secrets/client_secret.json")
-    scope = %w[https://www.googleapis.com/auth/admin.directory.user https://www.googleapis.com/auth/admin.directory.user.readonly https://www.googleapis.com/auth/cloud-platform]
+    scope = %w[https://www.googleapis.com/auth/admin.directory.user https://www.googleapis.com/auth/admin.directory.user.readonly https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/admin.reports.audit.readonly]
     token_store = Google::Auth::Stores::RedisTokenStore.new(redis: Redis.new)
     callback_uri = "http://localhost:3000/oauth2callback"
     Google::Auth::WebUserAuthorizer.new(client_id, scope, token_store, callback_uri)
