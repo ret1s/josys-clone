@@ -13,7 +13,7 @@
   <%= link_to "Back", user_integrations_integrations_path(app_id: Integration.find(params[:integration_id]).app_id), class: "btn btn-secondary" %>
   <% app_name = App.find(Integration.find(params[:integration_id]).app_id).name.downcase %>
   <%= button_to "Refresh", send("refresh_integration_#{app_name}_accounts_path", params[:integration_id]), method: :post, class: "btn btn-primary" %>
-  <button class="btn-reload btn-info" onclick="location.reload();">Reload</button>
+  <%= button_to "App Usage", view_app_usage_all_integration_google_accounts_path(integration_id: params[:integration_id]), method: :post, params: { access_token: access_token, user_keys: "all" }, data: { turbo: false }, class: "btn btn-secondary" %>  <button class="btn-reload btn-info" onclick="location.reload();">Reload</button>
 </div>
 <% if @integration_users.present? %>
   <p>Total users within this workspace: <%= @integration_users.count %></p>
@@ -33,8 +33,7 @@
             <td><%= value %></td>
           <% end %>
             <td>
-              <%= button_to "View", view_app_usage_integration_google_accounts_path(access_token: access_token, user_key: user_keys[integration_user], integration_id: params[:integration_id]), data: { turbo: false }, class: "btn btn-primary" %>
-            </td>
+              <%= button_to "View", view_app_usage_integration_google_accounts_path(integration_id: params[:integration_id]), method: :post, params: { access_token: access_token, user_key: user_keys[integration_user] }, data: { turbo: false }, class: "btn btn-primary" %>            </td>
         </tr>
       <% end %>
       </tbody>

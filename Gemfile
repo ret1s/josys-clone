@@ -73,5 +73,4 @@ gem "byebug", group: [:development, :test]
 gem "google-api-client", require: "google/apis/admin_directory_v1"
 gem "googleauth", require: "googleauth/stores/redis_token_store"
 gem "redis"
-
 gem "rdoc", "~> 6.12.0"

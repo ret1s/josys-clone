@@ -49,6 +49,7 @@ class GoogleService
 
   def self.refresh_access_token(integration_id)
     credentials = JSON.parse(Integration.find(integration_id).credentials).first
+    debugger
     uri = URI(TOKEN_URL)
     req = Net::HTTP::Post.new(uri)
     req.set_form_data(
