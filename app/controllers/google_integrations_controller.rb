@@ -49,7 +49,10 @@ class GoogleIntegrationsController < ApplicationController
   private
 
   def build_authorizer
-    client_id = Google::Auth::ClientId.from_file("config/secrets/client_secret.json")
+    client_id = Google::Auth::ClientId.new(
+      ENV['GOOGLE_CLIENT_ID'],
+      ENV['GOOGLE_CLIENT_SECRET']
+    )
     scope = %w[https://www.googleapis.com/auth/admin.directory.user.readonly https://www.googleapis.com/auth/admin.reports.audit.readonly]
     token_store = Google::Auth::Stores::RedisTokenStore.new(redis: Redis.new)
     callback_uri = "http://localhost:3000/oauth2callback"
