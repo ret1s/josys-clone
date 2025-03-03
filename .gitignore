@@ -35,3 +35,6 @@
 
 # Ignore token file for authenticating with Google
 tokens.yaml
+
+# Ignore .env file containing credentials
+.env
