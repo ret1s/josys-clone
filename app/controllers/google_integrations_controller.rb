@@ -1,7 +1,6 @@
 require "google/apis/admin_directory_v1"
 require "googleauth"
-require "googleauth/stores/redis_token_store"
-require "redis"
+require "googleauth/stores/file_token_store"
 require "json"
 
 class GoogleIntegrationsController < ApplicationController
@@ -54,7 +53,7 @@ class GoogleIntegrationsController < ApplicationController
       ENV['GOOGLE_CLIENT_SECRET']
     )
     scope = %w[https://www.googleapis.com/auth/admin.directory.user.readonly https://www.googleapis.com/auth/admin.reports.audit.readonly]
-    token_store = Google::Auth::Stores::RedisTokenStore.new(redis: Redis.new)
+    token_store = Google::Auth::Stores::FileTokenStore.new(file: "tokens.yaml")
     callback_uri = "http://localhost:3000/oauth2callback"
     Google::Auth::WebUserAuthorizer.new(client_id, scope, token_store, callback_uri)
   end

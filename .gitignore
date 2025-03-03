@@ -32,3 +32,6 @@
 
 # Ignore yarn files
 /.idea
+
+# Ignore token file for authenticating with Google
+tokens.yaml
