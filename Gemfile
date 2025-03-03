@@ -66,6 +66,7 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
+  gem "shoulda-matchers", "~> 4.0"
 end
 
 gem "byebug", group: [:development, :test]
@@ -74,3 +75,5 @@ gem "dotenv-rails", group: [:development, :test]
 gem "google-api-client", require: "google/apis/admin_directory_v1"
 gem "googleauth"
 gem "rdoc", "~> 6.12.0"
+
+gem "net-smtp", "~> 0.5.0"
