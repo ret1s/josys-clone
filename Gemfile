@@ -69,6 +69,7 @@ group :test do
 end
 
 gem "byebug", group: [:development, :test]
+gem "dotenv-rails", group: [:development, :test]
 
 gem "google-api-client", require: "google/apis/admin_directory_v1"
 gem "googleauth"

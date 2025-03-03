@@ -22,7 +22,7 @@ class GoogleService
       JSON.parse(res.body)
     elsif res.code == "401"
       new_access_token = refresh_access_token(integration_id)
-      return get_all_users(new_access_token, integration_id)
+      get_all_users(new_access_token, integration_id)
     else
       raise "Error: #{res.code} - #{res.body}"
     end
@@ -41,14 +41,14 @@ class GoogleService
       JSON.parse(res.body)
     elsif res.code == "401"
       new_access_token = refresh_access_token(integration_id)
-      return view_app_usage(new_access_token, user_key, integration_id)
+      view_app_usage(new_access_token, user_key, integration_id)
     else
       raise "Error: #{res.code} - #{res.body}"
     end
   end
 
   def self.refresh_access_token(integration_id)
-    credentials = JSON.parse(Integration.find(integration_id).credentials).first
+    credentials = Integration.find(integration_id).credentials.first
     uri = URI(TOKEN_URL)
     req = Net::HTTP::Post.new(uri)
     req.set_form_data(

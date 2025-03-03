@@ -21,12 +21,13 @@ class GoogleIntegrationsController < ApplicationController
   def oauth2callback
     authorizer = build_authorizer
     credentials = authorizer.handle_auth_callback(current_user.id.to_s, request)
+    byebug
 
     begin
       integration = Integration.create(
         label: session[:integration_label],
         app_id: App.find_by(name: "Google").id,
-        credentials: credentials.to_json,
+        credentials: JSON.parse(credentials.to_json),
         last_refresh_at: Time.now,
         provisioner_id: current_user.id,
         workspace_id: Time.now
@@ -38,7 +39,7 @@ class GoogleIntegrationsController < ApplicationController
 
     session.delete(:integration_label)
 
-    GetGoogleDataJob.perform_later(JSON.parse(integration.credentials).first["access_token"], integration.id)
+    GetGoogleDataJob.perform_later(integration.credentials.first["access_token"], integration.id)
 
     redirect_to user_integrations_integrations_path(app_id: App.find_by(name: "Google").id)
   rescue StandardError => e
@@ -49,8 +50,8 @@ class GoogleIntegrationsController < ApplicationController
 
   def build_authorizer
     client_id = Google::Auth::ClientId.new(
-      ENV['GOOGLE_CLIENT_ID'],
-      ENV['GOOGLE_CLIENT_SECRET']
+      ENV["GOOGLE_CLIENT_ID"],
+      ENV["GOOGLE_CLIENT_SECRET"]
     )
     scope = %w[https://www.googleapis.com/auth/admin.directory.user.readonly https://www.googleapis.com/auth/admin.reports.audit.readonly]
     token_store = Google::Auth::Stores::FileTokenStore.new(file: "tokens.yaml")
