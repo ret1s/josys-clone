@@ -20,14 +20,14 @@ class GoogleIntegrationsController < ApplicationController
 
   def oauth2callback
     authorizer = build_authorizer
-    credentials = authorizer.handle_auth_callback(current_user.id.to_s, request)
-    byebug
+    credentials = JSON.parse(authorizer.handle_auth_callback(current_user.id.to_s, request).to_json)
+    credentials.first["last_view_app_usage"] = nil
 
     begin
       integration = Integration.create(
         label: session[:integration_label],
         app_id: App.find_by(name: "Google").id,
-        credentials: JSON.parse(credentials.to_json),
+        credentials: credentials,
         last_refresh_at: Time.now,
         provisioner_id: current_user.id,
         workspace_id: Time.now

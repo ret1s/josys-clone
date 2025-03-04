@@ -5,10 +5,12 @@ class GoogleAccountsController < ApplicationController
   end
 
   def view_app_usage
-    @app_usage = GoogleService.view_app_usage(params[:access_token], params[:user_key], params[:integration_id])
+    GoogleService.view_app_usage(params[:access_token], params[:user_key], params[:integration_id])
+    @app_usage = GoogleAppUsage.where(integration_id: params[:integration_id])
   end
 
   def view_app_usage_all
-    @app_usage = GoogleService.view_app_usage(params[:access_token], "all", params[:integration_id])
+    GoogleService.view_app_usage(params[:access_token], "all", params[:integration_id])
+    @app_usage = GoogleAppUsage.where(integration_id: params[:integration_id])
   end
 end

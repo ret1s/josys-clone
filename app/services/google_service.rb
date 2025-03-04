@@ -30,7 +30,15 @@ class GoogleService
 
   def self.view_app_usage(access_token, user_key, integration_id)
     uri = URI(REPORT_API_URL + "/activity/users/" + "#{user_key}" + "/applications/token")
-    params = { eventName: "authorize", access_token: access_token }
+    integration = Integration.find(integration_id)
+    end_time = Time.now.utc.iso8601
+    start_time = integration.credentials.first["last_view_app_usage"] || (Time.now - 30.day).utc.iso8601
+    params = {
+      eventName: "authorize",
+      access_token: access_token,
+      start_time: start_time,
+      end_time: end_time
+    }
     uri.query = URI.encode_www_form(params)
     req = Net::HTTP::Get.new(uri)
     req["Authorization"] = "Bearer #{access_token}"
@@ -38,6 +46,18 @@ class GoogleService
       http.request(req)
     end
     if res.is_a?(Net::HTTPSuccess)
+      response_body = JSON.parse(res.body)
+      if response_body["items"]
+        app_usage_data = response_body["items"].group_by { |item| item["events"].first["parameters"].find { |param| param["name"] == "app_name" }["value"] }.transform_values(&:count)
+        app_usage_data.each do |app_name, usage_count|
+          google_app_usage = GoogleAppUsage.find_or_initialize_by(app_name: app_name, integration_id: integration_id)
+          google_app_usage.quantity = google_app_usage.new_record? ? usage_count : google_app_usage.quantity + usage_count
+          google_app_usage.save
+        end
+      end
+      integration.credentials.first["last_view_app_usage"] = end_time
+      byebug
+      integration.save
       JSON.parse(res.body)
     elsif res.code == "401"
       new_access_token = refresh_access_token(integration_id)

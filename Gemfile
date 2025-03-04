@@ -77,3 +77,5 @@ gem "googleauth"
 gem "rdoc", "~> 6.12.0"
 
 gem "net-smtp", "~> 0.5.0"
+gem "chartkick"
+gem "groupdate"
