@@ -28,8 +28,8 @@ class GoogleService
     end
   end
 
-  def self.view_app_usage(access_token, user_key, integration_id)
-    uri = URI(REPORT_API_URL + "/activity/users/" + "#{user_key}" + "/applications/token")
+  def self.view_app_usage(access_token, integration_id)
+    uri = URI(REPORT_API_URL + "/activity/users/" + "all" + "/applications/token")
     integration = Integration.find(integration_id)
     end_time = Time.now.utc.iso8601
     start_time = integration.credentials.first["last_view_app_usage"] || (Time.now - 30.day).utc.iso8601
@@ -56,12 +56,11 @@ class GoogleService
         end
       end
       integration.credentials.first["last_view_app_usage"] = end_time
-      # byebug
       integration.save
       end_time
     elsif res.code == "401"
       new_access_token = refresh_access_token(integration_id)
-      view_app_usage(new_access_token, user_key, integration_id)
+      view_app_usage(new_access_token, integration_id)
     else
       raise "Error: #{res.code} - #{res.body}"
     end

@@ -16,7 +16,7 @@
   <button class="btn-reload btn-info" onclick="location.reload();">Reload</button>
   <% last_refresh = Integration.find(params[:integration_id]).credentials.first["last_view_app_usage"] %>
   <% last_refresh_at = last_refresh == nil ? "None" : Time.parse(last_refresh).getlocal("+07:00").strftime("%Y-%m-%d %H:%M:%S %Z") %>
-  <%= button_to "App Usage (Last view at: #{last_refresh_at})", view_app_usage_all_integration_google_accounts_path(integration_id: params[:integration_id]), method: :post, params: { access_token: access_token, user_keys: "all" }, data: { turbo: false }, class: "btn btn-secondary" %>
+  <%= button_to "App Usage (Last view at: #{last_refresh_at})", view_app_usage_all_integration_google_accounts_path(integration_id: params[:integration_id]), method: :get, params: { access_token: access_token, user_keys: "all" }, data: { turbo: false }, class: "btn btn-secondary" %>
 </div>
 <% if @integration_users.present? %>
   <p>Total users within this workspace: <%= @integration_users.count %></p>
@@ -35,8 +35,6 @@
           <% integration_user.integration_info.each do |key, value| %>
             <td><%= value %></td>
           <% end %>
-            <td>
-              <%= button_to "View", view_app_usage_integration_google_accounts_path(integration_id: params[:integration_id]), method: :post, params: { access_token: access_token, user_key: user_keys[integration_user] }, data: { turbo: false }, class: "btn btn-primary" %>            </td>
         </tr>
       <% end %>
       </tbody>
