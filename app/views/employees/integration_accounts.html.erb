@@ -3,18 +3,21 @@
 <table>
   <thead>
     <tr>
-      <th>Integration ID</th>
-      <th>User ID</th>
+      <th>App Name</th>
+      <th>Label</th>
       <th>Integration Info</th>
+      <th>Created At</th>
     </tr>
   </thead>
 
   <tbody>
     <% @integration_user.each do |integration_user| %>
       <tr>
-        <td><%= integration_user.integration_id %></td>
-        <td><%= integration_user.employee_id %></td>
+        <% integration = Integration.find(integration_user.integration_id) %>
+        <td><%= App.find(integration.app_id).name %></td>
+        <td class="no-wrap"><%= integration.label %></td>
         <td><%= integration_user.integration_info %></td>
+        <td class="no-wrap"><%= integration.created_at.in_time_zone("Asia/Bangkok").strftime("%Y-%m-%d %H:%M") %></td>
       </tr>
     <% end %>
 </table>

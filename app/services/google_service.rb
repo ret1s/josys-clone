@@ -56,9 +56,9 @@ class GoogleService
         end
       end
       integration.credentials.first["last_view_app_usage"] = end_time
-      byebug
+      # byebug
       integration.save
-      JSON.parse(res.body)
+      end_time
     elsif res.code == "401"
       new_access_token = refresh_access_token(integration_id)
       view_app_usage(new_access_token, user_key, integration_id)
