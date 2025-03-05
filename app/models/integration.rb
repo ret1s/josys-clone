@@ -4,6 +4,7 @@ class Integration < ApplicationRecord
   belongs_to :app
   belongs_to :provisioner, class_name: "User"
   has_many :integration_users, dependent: :destroy
+  has_many :google_app_usage, dependent: :destroy
   validates :label, presence: true
   validates :credentials, presence: true
   validates :last_refresh_at, presence: true

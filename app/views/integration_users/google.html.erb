@@ -1,0 +1,45 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Integration users" %>
+
+<h1>Integration users</h1>
+
+<% credentials_array = Integration.find(params[:integration_id]).credentials %>
+<% access_token = credentials_array.first["access_token"] %>
+<% user_keys = @integration_users.each_with_object({}) do |integration_user, hash| %>
+  <% hash[integration_user] = integration_user.integration_info["email"] %>
+<% end %>
+<div class="button-group">
+  <%= link_to "Back", user_integrations_integrations_path(app_id: Integration.find(params[:integration_id]).app_id), class: "btn btn-secondary" %>
+  <% app_name = App.find(Integration.find(params[:integration_id]).app_id).name.downcase %>
+  <%= button_to "Refresh", send("refresh_integration_#{app_name}_accounts_path", params[:integration_id]), method: :post, class: "btn btn-primary" %>
+  <button class="btn-reload btn-info" onclick="location.reload();">Reload</button>
+  <% last_refresh = Integration.find(params[:integration_id]).credentials.first["last_view_app_usage"] %>
+  <% last_refresh_at = last_refresh == nil ? "None" : Time.parse(last_refresh).getlocal("+07:00").strftime("%Y-%m-%d %H:%M:%S %Z") %>
+  <%= button_to "App Usage (Last view at: #{last_refresh_at})", view_app_usage_all_integration_google_accounts_path(integration_id: params[:integration_id]), method: :get, params: { access_token: access_token, user_keys: "all" }, data: { turbo: false }, class: "btn btn-secondary" %>
+</div>
+<% if @integration_users.present? %>
+  <p>Total users within this workspace: <%= @integration_users.count %></p>
+  <table>
+    <thead>
+    <% @integration_users.first.integration_info.keys.each do |key| %>
+      <th><%= key %></th>
+    <% end %>
+      <th>app usage</th>
+    </thead>
+
+    <turbo-frame id="integration_users_frame">
+      <tbody>
+      <% @integration_users.each do |integration_user| %>
+        <tr>
+          <% integration_user.integration_info.each do |key, value| %>
+            <td><%= value %></td>
+          <% end %>
+        </tr>
+      <% end %>
+      </tbody>
+    </turbo-frame>
+  </table>
+<% else %>
+  <p>There is no user in this workspace, or it is currently being updated. Please reload to get the latest changes.</p>
+<% end %>

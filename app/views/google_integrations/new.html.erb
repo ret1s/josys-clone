@@ -1,0 +1,16 @@
+<div class="datadog-form-container">
+  <% if notice %>
+    <p class="notice"><%= notice %></p>
+  <% end %>
+  <h2>Google Workspace Integration</h2>
+  <%= form_with model: @integration, url: google_integrations_path, method: :post, data: { turbo: false } do |form| %>
+    <div class="form-group">
+      <%= form.label :label, "Label" %>
+      <%= form.text_field :label %>
+    </div>
+    <div class="actions">
+      <%= link_to "Back", apps_path, class: "btn btn-secondary" %>
+      <%= form.submit "Sign in with Google", class: "btn btn-secondary" %>
+    </div>
+  <% end %>
+</div>

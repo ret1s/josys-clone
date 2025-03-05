@@ -1,0 +1,12 @@
+<h1>App Usage</h1>
+<%= link_to "Back", :back, class: "btn btn-secondary" %>
+<p>Below is a chart showing data of authorization usage within Google Workspace organization over the last 30 days. The pie chart visually represents the distribution of authorizations across various applications integrated with the Google Workspace ecosystem. Each segment of the pie is color-coded and corresponds to a specific application, such as QuackQuack, Slack, Google Chrome, Cypress Cloud, Josys, and others, as indicated by the legend at the bottom of the chart.</p>
+
+<% app_usage_data = @app_usage.group_by(&:app_name).transform_values { |usages| usages.sum(&:quantity) } %>
+<%= pie_chart app_usage_data, donut: true, legend: "bottom" %>
+
+<% top_10_apps = app_usage_data.sort_by { |_k, v| -v }.first(10).to_h %>
+<% top_10_app_usage_data = @app_usage.select { |usage| top_10_apps.keys.include?(usage.app_name) }.group_by(&:app_name).transform_values { |usages| usages.sum(&:quantity) } %>
+
+<h2>Top 10 Authorized Apps by Quantity</h2>
+<%= bar_chart top_10_app_usage_data %>

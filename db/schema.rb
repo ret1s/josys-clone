@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_02_25_081913) do
+ActiveRecord::Schema[8.0].define(version: 2025_03_04_051933) do
   create_table "apps", force: :cascade do |t|
     t.string "name", null: false
     t.string "integration_type", null: false
@@ -26,6 +26,15 @@ ActiveRecord::Schema[8.0].define(version: 2025_02_25_081913) do
     t.integer "user_id"
     t.index ["organization_id"], name: "index_employees_on_organization_id"
     t.index ["user_id"], name: "index_employees_on_user_id"
+  end
+
+  create_table "google_app_usages", force: :cascade do |t|
+    t.string "app_name", null: false
+    t.integer "quantity", null: false
+    t.integer "integration_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["integration_id"], name: "index_google_app_usages_on_integration_id"
   end
 
   create_table "integration_users", force: :cascade do |t|
@@ -74,6 +83,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_02_25_081913) do
 
   add_foreign_key "employees", "organizations"
   add_foreign_key "employees", "users"
+  add_foreign_key "google_app_usages", "integrations"
   add_foreign_key "integration_users", "employees"
   add_foreign_key "integration_users", "integrations"
   add_foreign_key "integrations", "apps"

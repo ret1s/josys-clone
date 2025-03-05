@@ -1,7 +1,21 @@
-<% @employees.each do |employee| %>
-  <div class="employee">
-    <p><strong>Email:</strong> <%= employee.email %></p>
-    <p><strong>Associate User ID:</strong> <%= employee.user_id %></p>
-    <p><%= link_to 'Integration Accounts', integration_accounts_employees_path(id: employee.id) %></p>
-  </div>
-<% end %>
+<h1>Employees</h1>
+<%= link_to "Back", apps_path, class: "btn btn-secondary" %>
+<table>
+  <thead>
+  <tr>
+    <th>Email</th>
+    <th class="action-column">Admin</th>
+    <th class="action-column">Integrated Accounts</th>
+  </tr>
+  </thead>
+
+  <tbody>
+    <% @employees.each do |employee| %>
+      <tr>
+        <td><%= employee.email %></td>
+        <td class="view-column"><%= employee.user_id != nil ? true : false %></td>
+        <td class="view-column"><%= link_to 'View', integration_accounts_employees_path(id: employee.id), class: "view-button no-underline" %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

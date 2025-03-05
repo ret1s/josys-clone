@@ -1,5 +1,6 @@
 class RefreshBitbucketDataJob < ApplicationJob
   include EncryptionHelper
+  include BitbucketDataHelper
   queue_as :default
 
   def perform(*args)
@@ -10,21 +11,7 @@ class RefreshBitbucketDataJob < ApplicationJob
     workspace_name = integration.credentials["workspace_name"]
     begin
       integration_users.destroy_all
-      response = BitbucketService.get_all_users(workspace_name, access_token)
-      users = response["values"]
-
-      users.each do |user|
-        IntegrationUser.create!(integration_id: integration_id,
-                                integration_info: {
-                                  id: user["user"]["account_id"],
-                                  name: user["user"]["display_name"],
-                                  nickname: user["user"]["nickname"],
-                                  type: user["user"]["type"]
-                                }
-        )
-      end
-    rescue StandardError => e
-      puts("Error: #{e.message}")
+      process_bitbucket_data(access_token, integration_id, workspace_name)
     end
   end
 end
