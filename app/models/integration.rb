@@ -9,11 +9,4 @@ class Integration < ApplicationRecord
   validates :credentials, presence: true
   validates :last_refresh_at, presence: true
   validates :workspace_id, presence: true
-  validate :app_must_be_google
-
-  private
-
-  def app_must_be_google
-    errors.add(:app, "must be Google") unless app&.name == "Google"
-  end
 end
