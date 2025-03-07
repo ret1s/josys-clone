@@ -43,6 +43,19 @@ th.view-column, td.view-column, td.delete-column {
     font-weight: bold; /* Bold text */
 }
 
+.not-associate-announce {
+    text-align: center;
+    border: 2px solid #ffeb3b; /* Yellow border */
+    background-color: #fff9c4; /* Light yellow background */
+    padding: 10px;
+    display: inline-block;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 10px;
+    color: #fbc02d; /* Dark yellow text color */
+    font-weight: bold; /* Bold text */
+}
+
 .container {
     display: flex;
     justify-content: center;
@@ -97,6 +110,21 @@ td {
     cursor: pointer;
     font-size: 14px;
     transition: background-color 0.3s ease;
+}
+
+.gray-button {
+    background-color: darkgray; /* Green color */
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.integrate-button, .gray-button {
+    width: 75px; /* Adjust the width as needed */
 }
 
 .integrate-button:hover {

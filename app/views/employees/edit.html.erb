@@ -1,0 +1,19 @@
+<div class="datadog-form-container">
+  <% if notice %>
+    <p class="notice"><%= notice %></p>
+  <% end %>
+  <h2>Map Employee with an existed Admin account</h2>
+  <br>
+  <p><strong>Employee: </strong><%= Employee.find(params[:id]).email %></p>
+  <%= form_with model: @employee, url: employee_path, method: :patch, local: true do |form| %>
+    <%= form.hidden_field :organization_id, value: current_user.organization_id %>
+    <div class="form-group">
+      <%= form.label :user_id, "Associate Admin Account" %>
+      <%= form.collection_select :user_id, User.where(organization_id: current_user.organization_id).where.not(id: Employee.pluck(:user_id)), :id, :email, { prompt: "-" }, { class: "form-control" } %>
+    </div>
+    <div class="actions">
+      <%= link_to "Back", apps_path, class: "btn btn-secondary" %>
+      <%= form.submit "Submit", class: "btn btn-primary" %>
+    </div>
+  <% end %>
+</div>

@@ -9,11 +9,12 @@
       <%= form.label :email, "Email" %>
       <%= form.text_field :email, class: "form-control" %>
     </div>
+    <br>
     <div class="form-group">
-      <%= form.label :user_id, "User" %><br />
-      <%= form.collection_select :user_id, User.all, :id, :email, { prompt: "Select User" }, { class: "form-control" } %>
+      <%= form.label :user_id, "Associate Admin Account" %>
+      <%= form.collection_select :user_id, User.where(organization_id: current_user.organization_id).where.not(id: Employee.pluck(:user_id)), :id, :email, { prompt: "-" }, { class: "form-control" } %>
+      <p style="color: red; font-size: small;">Leave this box blank if this employee doesn't belong to any admin account</p>
     </div>
-
     <div class="actions">
       <%= link_to "Back", apps_path, class: "btn btn-secondary" %>
       <%= form.submit "Submit", class: "btn btn-primary" %>

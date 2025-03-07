@@ -1,4 +1,7 @@
 <h1>Employees</h1>
+<div class="container">
+  <p class="not-associate-announce">Newly created employees' integrated account data will be updated at 7 AM the following day</p>
+</div>
 <%= link_to "Back", apps_path, class: "btn btn-secondary" %>
 <table>
   <thead>
@@ -6,16 +9,26 @@
     <th>Email</th>
     <th class="action-column">Admin</th>
     <th class="action-column">Integrated Accounts</th>
+    <th class="action-column">Delete</th>
   </tr>
   </thead>
 
-  <tbody>
+  <turbo-frame id="employees_frame">
+    <tbody>
     <% @employees.each do |employee| %>
       <tr>
         <td><%= employee.email %></td>
-        <td class="view-column"><%= employee.user_id != nil ? true : false %></td>
+        <td class="view-column">
+          <% if employee.user_id %>
+            <button class="gray-button" disabled>True</button>
+          <% else %>
+            <%= link_to "Assign", edit_employee_path(employee), class: "integrate-button no-underline" %>
+          <% end %>
+        </td>
         <td class="view-column"><%= link_to 'View', integration_accounts_employees_path(id: employee.id), class: "view-button no-underline" %></td>
+        <td class="view-column"><%= button_to "Delete", employee_path(id: employee.id), method: :delete, class: "delete-button no-underline" %></td>
       </tr>
     <% end %>
-  </tbody>
+    </tbody>
+  </turbo-frame>
 </table>

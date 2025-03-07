@@ -5,8 +5,9 @@
     <tr>
       <th>App Name</th>
       <th>Label</th>
-      <th>Integration Info</th>
       <th>Created At</th>
+      <th>Updated At</th>
+<!--      <th class="action-column">View</th>-->
     </tr>
   </thead>
 
@@ -16,8 +17,9 @@
         <% integration = Integration.find(integration_user.integration_id) %>
         <td><%= App.find(integration.app_id).name %></td>
         <td class="no-wrap"><%= integration.label %></td>
-        <td><%= integration_user.integration_info %></td>
         <td class="no-wrap"><%= integration.created_at.in_time_zone("Asia/Bangkok").strftime("%Y-%m-%d %H:%M") %></td>
+        <td class="no-wrap"><%= integration.updated_at.in_time_zone("Asia/Bangkok").strftime("%Y-%m-%d %H:%M") %></td>
+<!--        <td class="view-column"><%#= link_to "View", integration_users_path(integration_id: integration_user.integration_id), class: "view-button no-underline"   %></td>-->
       </tr>
     <% end %>
 </table>
