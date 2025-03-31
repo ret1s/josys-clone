@@ -74,7 +74,7 @@ gem "dotenv-rails", group: [:development, :test]
 
 gem "google-api-client", require: "google/apis/admin_directory_v1"
 gem "googleauth"
-gem "rdoc", "~> 6.12.0"
+gem "rdoc", "~> 6.13.1"
 
 gem "net-smtp", "~> 0.5.0"
 gem "chartkick"
