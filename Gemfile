@@ -66,7 +66,7 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
-  gem "shoulda-matchers", "~> 4.0"
+  gem "shoulda-matchers", "~> 6.5"
 end
 
 gem "byebug", group: [:development, :test]
